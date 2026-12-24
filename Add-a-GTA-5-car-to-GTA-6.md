@@ -1,5 +1,7 @@
 Turn a GTA V add-on car into a new car in GTA VI. The game's own cars stay as they are. This is early, so check [the limits](#limits) first.
 
+Don't want to type commands? [The window](Add-a-GTA-5-mod-to-GTA-6-in-the-window) does it with one button. Since 0.12.0.
+
 ## Get ready
 
 You do this once. If vicerpf and the mod loader already work for you, go to the next part.

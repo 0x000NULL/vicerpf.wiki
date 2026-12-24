@@ -23,7 +23,9 @@ Start with [Your first mod](Your-first-mod). You change one picture in the pause
 
 ## You have a GTA V mod
 
-[What converts and what doesn't](GTA-5-mods-in-GTA-6-what-converts-what-doesn-t) says what you can bring over. Then follow the guide for it:
+[What converts and what doesn't](GTA-5-mods-in-GTA-6-what-converts-what-doesn-t) says what you can bring over. The easy way is to [drop it on the window](Add-a-GTA-5-mod-to-GTA-6-in-the-window). Since 0.12.0.
+
+With commands you have more options. Follow the guide for it:
 
 - [Add a car](Add-a-GTA-5-car-to-GTA-6)
 - [Add a van or motorbike](Add-a-GTA-5-van-or-motorbike-to-GTA-6)

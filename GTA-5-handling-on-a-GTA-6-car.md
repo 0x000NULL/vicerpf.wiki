@@ -1,5 +1,7 @@
 Put the values of a GTA V `handling.meta`, the file that says how a car drives, on a car GTA VI has. Since 0.9.9.
 
+Don't want to type commands? [The window](Add-a-GTA-5-mod-to-GTA-6-in-the-window) does it with one button. Since 0.12.0.
+
 Type the commands on this page in the vicerpf folder. [Open a command line](Install-mods-from-a-command-line#open-a-command-line) shows how.
 
 Look at the mod's license first. Many authors don't allow you to share a converted copy.

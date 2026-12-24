@@ -12,6 +12,8 @@ This has passed for every release since 0.5.0:
 
 | Version | Date | Mod loader |
 |---|---|---|
+| 0.11.0 | Dec 23 | v0.2.6 |
+| 0.10.0 | Dec 23 | v0.2.6 |
 | 0.9.9 | Dec 22 | v0.2.5 |
 | 0.9.7, 0.9.8 | Dec 21 | v0.2.5 |
 | 0.9.5, 0.9.6 | Dec 21 | v0.2.4 |
@@ -25,10 +27,12 @@ This has passed for every release since 0.5.0:
 
 | What | Seen in the game | Launcher | Date |
 |---|---|---|---|
+| [The GTA V window](Add-a-GTA-5-mod-to-GTA-6-in-the-window) | One car, one ped and one map added with it, in one run. The car and the ped stood there whole. The map was a house, and the player stood on both of its floors. It had no lamp in it. | larp | Dec 24 |
 | [Cars from GTA V](Add-a-GTA-5-car-to-GTA-6) | Three add-on cars on the Banshee, driven. Three cars had clear windows, plates on the body and head lamps that light the road. Their tail lamps stayed dark or glowed weakly, and two had a driver's door that didn't open right. | larp | Dec 22 and 23 |
 | [A van and a motorbike from GTA V](Add-a-GTA-5-van-or-motorbike-to-GTA-6) | One of each, driven. An earlier build of the bike stood on its nose the first time it was spawned. One van had no plate and blue streaks in its windows. | larp | Dec 22 and 23 |
 | [Peds from GTA V](Add-a-GTA-5-ped-to-GTA-6) | 30 peds from three mods, spawned in one run and drawn whole. Hair and cap logos were solid. | larp | Dec 23 |
-| [A map from GTA V](Add-a-GTA-5-map-mod-to-GTA-6) | A garage: the player stood on its floor, and it came and went by distance | larp | Dec 23 |
+| [A map from GTA V](Add-a-GTA-5-map-mod-to-GTA-6) | A garage: the player stood on its floor, and it came and went by distance. A house had lamps in its rooms at night. In some runs they were missing until the player had gone 400 m away and come back. | larp | Dec 23 |
+| [Copies of the game's own vehicles](Car-commands#car-copy) | A car, a bike, a truck, a boat and a helicopter, driven. The copy of the Banshee kept its stripes. It took yellow paint, and so did the copied bike. | larp | Dec 23 |
 | [Maps made step by step](Map-and-model-commands) | A house and a footbridge, with their collision | larp | Dec 22 |
 | [A prop from GTA V](Props-from-GTA-V) | A footbridge, a garage door and some girders had the right shape, with the old props' textures | larp | Dec 23 |
 | [Handling from GTA V](GTA-5-handling-on-a-GTA-6-car) | Seven of the converted values were right on the Banshee | larp | Dec 22 |
@@ -58,5 +62,8 @@ This has passed for every release since 0.5.0:
 - A mod under darner, by us. One person told us their replaced speech plays there.
 - Mods on a PS5.
 - Whether a sound you add plays. Replaced ones do.
-- The zion2 as the base for a car from GTA V, and `--lamp` in a map from GTA V.
+- The zion2 as the base for a car from GTA V.
+- `--gta5` for a map from GTA V.
+- The new parts for peds from GTA V, one by one: cut hair, clothes that go together, the mod's own bumps and shine, hands with the skin of the head, the cap's color behind its logo, and fewer triangles further away.
+- The new way the lamps of a map from GTA V load.
 - The handling values that weren't read back. [Handling](GTA-5-handling-on-a-GTA-6-car#limits) lists the ones that were.

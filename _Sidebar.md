@@ -43,6 +43,7 @@
 **From GTA V**
 
 - [What converts](GTA-5-mods-in-GTA-6-what-converts-what-doesn-t)
+- [Add one in the window](Add-a-GTA-5-mod-to-GTA-6-in-the-window)
 - [Add a car](Add-a-GTA-5-car-to-GTA-6)
 - [Add a van or motorbike](Add-a-GTA-5-van-or-motorbike-to-GTA-6)
 - [Add a ped](Add-a-GTA-5-ped-to-GTA-6)

@@ -631,7 +631,7 @@ vicerpf gta5 addon-ped [OPTIONS] --game <GAME> --out <OUT> <PED>
 | `--all` | Every ped of the mod, each under its own name; the ones that can't be made are listed. |
 | `--to <TO>` | The game's ped to build it on: its bones, walk and voice. Any ped with the right build, man or woman (default: a woman of the game when the mod's name for the ped says so, like `a_f_y_beach_01`, else `cs_ricardo_diaz`). |
 | `--name <NAME>` | The new ped's name: 1 to 24 of a to z, 0 to 9 and `_` (default: its name in the mod). |
-| `--wear <WEAR>` | A part for the ped to wear, like `uppr_003_u`, for a ped with a choice of them; can be given more than once. Without it the lowest number of each kind is taken. |
+| `--wear <WEAR>` | A part for the ped to wear, like `uppr_003_u`, for a ped with a choice of them; can be given more than once. Without it the lowest number of each kind is taken that goes with the rest. |
 | `--yft <YFT>` | The ped's .yft, which has the bones (default: the one of the same name next to the .ydd). |
 | `--ytd <YTD>` | The ped's textures (default: the .ytd of the same name next to the .ydd). |
 | `--game <GAME>` | The game folder. |
@@ -653,12 +653,14 @@ vicerpf gta5 addon-map [OPTIONS] --game <GAME> --name <NAME> --at <AT> --out <OU
 |---|---|
 | `<FOLDER>` | The folder with the mod's .ymap, .ytyp, .ydr, .ytd and .ybn files, taken out of its .rpf. |
 | `--game <GAME>` | The game folder. |
+| `--gta5 <GTA5>` | A folder with files you exported from your own GTA V (.ydr, .ytyp, .ytd, .ybn and gtxd.meta or gtxd.ymt), for the models, pictures and collision that the mod uses and does not have. Only the ones it needs are taken. Since 0.12.0. |
 | `--name <NAME>` | The new map's name, which every new file starts with: 1 to 24 of a to z, 0 to 9 and `_`. |
 | `--at <AT>` | Where it goes: x,y,z. |
 | `--from <FROM>` | The point of the GTA V map that lands on --at, x,y,z; without it the middle of the map, at its lowest height. |
 | `--turn <TURN>` | Degrees to turn it, anticlockwise seen from above [default: 0]. |
 | `--skip <SKIP>` | A folder or file of the mod to leave out, by its name, such as changed copies of GTA V's own maps. Can be given more than once. |
 | `--lamp <LAMP>` | Hang one of the game's ceiling lamps here, x,y,z in GTA VI, for a room that is dark. Can be given more than once. |
+| `--no-lamps` | Hang no lamps. Without this and --lamp, one hangs at each light of the mod that is right under a ceiling of its own model. Since 0.12.0. |
 | `-o, --out <OUT>` | The new folder to write, not in the game folder. |
 
 ### `vicerpf gta5 collision`

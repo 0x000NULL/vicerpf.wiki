@@ -1,1 +1,1 @@
-The same pages with a search box: [the wiki on vicerpf's site](https://projects.ethanaldrich.net/vicerpf/wiki/). They are made from [docs/wiki](https://github.com/0x000NULL/vicerpf/tree/main/docs/wiki), so change them there.
+The same pages with a search box: [the wiki on vicerpf's site](https://vicehook.com/vicerpf/wiki/). They are made from [docs/wiki](https://github.com/0x000NULL/vicerpf/tree/main/docs/wiki), so change them there.

@@ -1,4 +1,4 @@
-**[vicerpf](https://projects.ethanaldrich.net/vicerpf/)**
+**[vicerpf](https://vicehook.com/vicerpf/)**
 
 
 **Start here**

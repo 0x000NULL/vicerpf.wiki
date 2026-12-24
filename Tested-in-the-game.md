@@ -1,0 +1,62 @@
+What was tried in GTA VI itself, on Xbox build 1.0.2.1. If something isn't listed here, don't count on it having been seen in the game.
+
+## Every release
+
+Before a release goes out, the finished program does this twice under larp:
+
+1. `mod loader` puts the newest mod loader in an empty mods folder.
+2. `mod install` installs a mod with three changed billboard models from a `.zip`.
+3. The game starts, and has to read all three without an error. The changed sign has to be drawn bigger.
+
+This has passed for every release since 0.5.0:
+
+| Version | Date | Mod loader |
+|---|---|---|
+| 0.9.9 | Dec 22 | v0.2.5 |
+| 0.9.7, 0.9.8 | Dec 21 | v0.2.5 |
+| 0.9.5, 0.9.6 | Dec 21 | v0.2.4 |
+| 0.8.5 to 0.9.4 | Dec 20 | v0.2.4 |
+| 0.8.1 to 0.8.4 | Dec 20 | v0.2.2 |
+| 0.7.0, 0.8.0 | Dec 19 | v0.2.2 |
+| 0.6.0 | Dec 18 | v0.2.1 |
+| 0.5.0 | Dec 18 | v0.2.0 |
+
+## Each kind of change
+
+| What | Seen in the game | Launcher | Date |
+|---|---|---|---|
+| [Cars from GTA V](Add-a-GTA-5-car-to-GTA-6) | Three add-on cars on the Banshee, driven. Three cars had clear windows, plates on the body and head lamps that light the road. Their tail lamps stayed dark or glowed weakly, and two had a driver's door that didn't open right. | larp | Dec 22 and 23 |
+| [A van and a motorbike from GTA V](Add-a-GTA-5-van-or-motorbike-to-GTA-6) | One of each, driven. An earlier build of the bike stood on its nose the first time it was spawned. One van had no plate and blue streaks in its windows. | larp | Dec 22 and 23 |
+| [Peds from GTA V](Add-a-GTA-5-ped-to-GTA-6) | 30 peds from three mods, spawned in one run and drawn whole. Hair and cap logos were solid. | larp | Dec 23 |
+| [A map from GTA V](Add-a-GTA-5-map-mod-to-GTA-6) | A garage: the player stood on its floor, and it came and went by distance | larp | Dec 23 |
+| [Maps made step by step](Map-and-model-commands) | A house and a footbridge, with their collision | larp | Dec 22 |
+| [A prop from GTA V](Props-from-GTA-V) | A footbridge, a garage door and some girders had the right shape, with the old props' textures | larp | Dec 23 |
+| [Handling from GTA V](GTA-5-handling-on-a-GTA-6-car) | Seven of the converted values were right on the Banshee | larp | Dec 22 |
+| [Items in a data file](Data-files) | A copied item was given to the player and showed in the weapon wheel | larp | Dec 20 |
+| [A model](Models) with more data than before | Drawn | larp | Dec 20 |
+| [A copied map object](Map-edits) | Drawn | larp | Dec 19 |
+| [A text table](Text-and-languages) with 2.67 MiB of Arabic | Read, and the menus used it. The game's font has no Arabic letters, so they showed as boxes. | larp | Dec 19 |
+| [Speech](Sounds) | A replaced line plays at its own loudness | larp | Dec 19 |
+| [An animation](Animations) from glTF | Played on the player and on a person next to them | larp | Dec 18 |
+| [A model](Models) from glTF | Drawn 1.5 times as big | larp, VIctory | Dec 17 and 18 |
+| [A map object](Map-edits) taken out | Gone, with its far-away versions | larp, VIctory | Dec 18 |
+| [A map object](Map-edits) moved | Drawn 8 m higher | VIctory | Dec 18 |
+| [Loose files](Loose-files) | A bigger sign and a new prop | larp | Dec 18 |
+| [Text tables](Text-and-languages) added and taken out | The game used the added one. With one of its own taken out, those labels were empty. | VIctory, larp | Dec 17 |
+| [Changes that keep every size](How-the-mod-loader-works) | The game read them with its signature check left on | VIctory, larp | Dec 17 |
+| `or_loader.dll` [next to vicerpf's loader](How-the-mod-loader-works) | Files from both were read | VIctory | Dec 17 |
+| [Mods for LML and openrage-mod](Install-a-GTA-6-mod) | Installed with vicerpf, and the game showed their changes | VIctory, larp | Dec 17 |
+| [Two patches](Patches) on one file | Both changes were there | VIctory, larp | Dec 16 and 17 |
+| [Textures in a store](Textures) | Changed, resized and added pictures showed | VIctory, larp | Dec 11 to 17 |
+| [A sound](Sounds) from a WAV | Played at the right loudness | VIctory | Dec 16 |
+| [Translated labels](Text-and-languages) | The pause menu and the map showed them | VIctory, larp | Dec 2 to 16 |
+| [Live edits](Live-edits) | Painted menu icons showed without a restart | VIctory | Dec 2 |
+
+## Not tried yet
+
+- Any mod under foxhound, GIMZZY's, Nerr or Kelvaroq.
+- A mod under darner, by us. One person told us their replaced speech plays there.
+- Mods on a PS5.
+- Whether a sound you add plays. Replaced ones do.
+- The zion2 as the base for a car from GTA V, and `--lamp` in a map from GTA V.
+- The handling values that weren't read back. [Handling](GTA-5-handling-on-a-GTA-6-car#limits) lists the ones that were.

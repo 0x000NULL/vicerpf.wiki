@@ -1,0 +1,68 @@
+GTA V mods don't run in GTA VI as they are. Cars, vans, bikes, peds, maps and handling can be converted. Scripts can't, and it's all early.
+
+| Part of the mod | Can it come over? | Tried in the game |
+|---|---|---|
+| Add-on car | Yes, as a new car: [Add a GTA 5 car to GTA 6](Add-a-GTA-5-car-to-GTA-6). Since 0.10.0, but the guide needs 0.11.0. | Three cars, driven |
+| Add-on van | Yes, as a new van: [Add a GTA 5 van or motorbike to GTA 6](Add-a-GTA-5-van-or-motorbike-to-GTA-6). Since 0.11.0. | One van, driven |
+| Add-on motorbike | Yes, as a new bike, on the same page. Since 0.11.0. | One bike, driven. An earlier build stood on its nose the first time it was spawned. |
+| Truck, trailer, boat or aircraft | Not yet. The commands take cars, vans and motorbikes. | |
+| Add-on ped | Yes, as a new ped: [Add a GTA 5 ped to GTA 6](Add-a-GTA-5-ped-to-GTA-6). Since 0.11.0. | 30 peds, spawned in one run |
+| Map mod | Yes, at a spot you pick: [Add a GTA 5 map mod to GTA 6](Add-a-GTA-5-map-mod-to-GTA-6). Since 0.11.0. | One garage. Also a house and a footbridge made step by step. |
+| One model that doesn't move | Yes, in the place of a prop the game has: [Props](Props-from-GTA-V). Since 0.10.0. | A few models |
+| Car handling | Yes, on a car the game has: [Handling](GTA-5-handling-on-a-GTA-6-car). Since 0.9.9. | One car. Seven of the values were read back. |
+| Textures | Yes, one by one onto the game's own: [Textures](Car-commands#gta5-textures). Since 0.10.0. | Pictures we made, on two vehicles, with an earlier build |
+| Weapons | Not yet. | |
+| Scripts: `.asi`, `.dll`, `.lua` | No. They have to be written again for GTA VI. | |
+| Sounds, liveries and tuning parts | No. | |
+
+The runs were under larp. [Tested in the game](Tested-in-the-game) has the dates.
+
+## What kind of file it can be
+
+| What you have | What to do |
+|---|---|
+| A `.zip` | A ped mod goes in as it is. Unzip a car, van, bike or map first. |
+| An `.oiv` package | A ped mod goes in as it is. For the others, take the files out first. |
+| A `dlc.rpf` | A ped mod goes in as it is. For the others, take the files out with OpenIV first. |
+| A `.rar` or `.7z` | Unpack it first. |
+| Files from GTA V Enhanced | They stop with an error. Get the Legacy version of the mod. |
+| An encrypted archive | It stops with an error. Take the files out with the tool you use for GTA V mods. |
+
+See what is in a mod before you start. This doesn't need the game:
+
+```bat
+vicerpf gta5 ls my-car-mod.oiv
+```
+
+You get every file with its kind and size, also the ones inside archives. A `.zip` works since 0.11.0. Type it in the vicerpf folder. [Open a command line](Install-mods-from-a-command-line#open-a-command-line) shows how.
+
+In 0.9.9 an `.oiv` that also edits one of the game's own files stops with `an <add> without a source`. Unzip it and list the folder instead. Since 0.10.0, the `.oiv` works too.
+
+| You see | It is |
+|---|---|
+| `vehicles.meta` and `.yft` files | an add-on car, van or bike |
+| `.yft` files and no `vehicles.meta` | a car that replaces one of GTA V's. `gta5 addon` can't make a new car of it. [Car commands](Car-commands#gta5-body) has the way for its body. |
+| `.ydd` and `.ytd` files | a ped, or only clothes for one |
+| `.ymap` files, with `.ydr` or `.ybn` | a map |
+| only a `handling.meta` | handling |
+| `.asi`, `.dll`, `.lua` or `.cs` | a script |
+
+## What you lose
+
+- **Cars, vans and bikes:** the sound, tuning parts, liveries and wraps. The new car has the sound and the tuning parts of the GTA VI car it's built on. Its tail lamps stay dark or glow weakly at night.
+- **Peds:** hats and glasses. Hair that is see-through in GTA V is solid. So are the see-through parts of cap logos.
+- **Maps:** see-through parts, decals, lights, doors that open, sounds and water. An interior is dark. Models that are GTA V's own aren't in the mod, so they're left out until you add them.
+- **Handling:** the grip curve. The two games store it in different ways.
+
+Each command says what it left out. Read that before you install.
+
+## Before you start
+
+- Look at the mod's license first. Many authors don't allow you to share a converted copy.
+- A new car, ped or map needs [mod loader](The-mod-loader) v0.2.6 or newer. vicerpf 0.11.0 gets v0.2.6.
+- Installing a car needs about 6 GB of free space. The commands only read the game folder, they never change it.
+- One converted map can be in the game at a time. All converted peds go in one pack.
+
+## The commands
+
+[Car commands](Car-commands), [ped commands](Ped-commands) and [map and model commands](Map-and-model-commands) have every option.

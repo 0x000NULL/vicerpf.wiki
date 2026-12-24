@@ -1,0 +1,62 @@
+These commands write a new copy of one archive with your change in it. They never write to the original.
+
+Type the commands on this page in the vicerpf folder. [Open a command line](Install-mods-from-a-command-line#open-a-command-line) shows how.
+
+**For a mod, use a mod folder.** [How a mod is laid out](How-a-mod-is-laid-out) shows how. It works together with other mods, can be uninstalled and can be made again after a game update. The commands here are for tools and for trying things out.
+
+## The commands
+
+| Command | What it does |
+|---|---|
+| `vicerpf replace` | Puts your file in place of one in the archive. |
+| `vicerpf add` | Adds a file. You give the archive, the full name inside it and your file. |
+| `vicerpf delete` | Takes a file out. |
+| `vicerpf rename` | Gives a file another name. |
+| `vicerpf repack` | Puts a whole folder of files in at once. With `--only`, the new archive has just those files. |
+
+All five need `-o` with the name of the new archive:
+
+```bat
+vicerpf replace "D:\Games\GTA6\common.rpf\data\version.txt" version.txt -o new.rpf
+vicerpf add "D:\Games\GTA6\common.rpf" data/hello.txt hello.txt -o new.rpf
+vicerpf delete "D:\Games\GTA6\common.rpf\data\version.txt" -o new.rpf
+vicerpf rename "D:\Games\GTA6\common.rpf\data\version.txt" data/version2.txt -o new.rpf
+vicerpf repack "D:\Games\GTA6\common.rpf" myfiles -o new.rpf
+```
+
+- For `rename`, give the new name with its folder. In 0.9.9, `version2.txt` alone moves the file out of `data`.
+- For `repack`, `myfiles` has the same folders as the archive, like `myfiles\data\version.txt`.
+- For a file in a nested archive, the new copy is of the outermost archive.
+- For an archive that isn't in a game folder, add `--exe` with the path of `game_scarlett_master.exe`.
+
+vicerpf reads the changed files back before it's done.
+
+## Check the new archive
+
+```bat
+vicerpf verify new.rpf --data --exe "D:\Games\GTA6\game_scarlett_master.exe"
+vicerpf diff "D:\Games\GTA6\common.rpf" new.rpf --exe "D:\Games\GTA6\game_scarlett_master.exe"
+```
+
+`verify` gives a note that the signature doesn't match. That's normal for a changed archive. The game only loads it with [the mod loader](The-mod-loader).
+
+## Limits
+
+- In 0.9.9, a command that fails can leave a broken file at `-o`. Don't use it.
+- In 0.9.9 and earlier, the game can miss a file you added or renamed this way. The next version fixes that.
+- In 0.9.9, `repack` can pick the wrong file when yours is named by its hash and two kinds of file share it. Use names where you have them.
+- A new name isn't in your name list yet, so `ls` and `diff` show it as 16 hex digits.
+- These commands put in the bytes you give them. To turn a PNG or XML back into the game's kind of file, use a mod folder. For one texture, [Textures](Textures) also has a command.
+
+
+## The commands on this page
+
+Each name opens the full list of its options.
+
+| Command | Since | Usage |
+|---|---|---|
+| [`replace`](Every-command#vicerpf-replace) | 0.2.0 | `vicerpf replace [OPTIONS] --out <OUT> <PATH> <FILE>` |
+| [`delete`](Every-command#vicerpf-delete) | 0.5.0 | `vicerpf delete [OPTIONS] --out <OUT> <PATH>` |
+| [`rename`](Every-command#vicerpf-rename) | 0.5.0 | `vicerpf rename [OPTIONS] --out <OUT> <PATH> <NAME>` |
+| [`add`](Every-command#vicerpf-add) | 0.2.0 | `vicerpf add [OPTIONS] --out <OUT> <ARCHIVE> <NAME> <FILE>` |
+| [`repack`](Every-command#vicerpf-repack) | 0.2.0 | `vicerpf repack [OPTIONS] --out <OUT> <ARCHIVE> <DIR>` |

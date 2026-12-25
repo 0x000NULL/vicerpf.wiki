@@ -767,17 +767,17 @@ the base vtable 0x14658FE50, itself or through 0x1419CA0B0) and then writes the 
 | 0 | rpf | a nested archive (RPF9, this document) | 4,351 files, no chunk table | 0x145B55850, 0x1461CF360, written by the constructor (0x145B55890) | 0x1423D8E70 | opens it in place; writes it |
 | 1 | zmf | not known: no entry has the type | none | none: only the table 0x1462FCD30 refers to the extension | | lists |
 | 2 | zdr | a drawable: four lists of models (Models) | 167,897 resources | 0x141DC40C0, 0x1461CE820 (0x145BBD880) | 0x14054BB90, through the pointer at 0x147528AF8 to 0x14054BCA0; root constructor 0x1452FC3F0 | converts to glTF |
-| 3 | zft | a fragment: it holds drawables, which vicerpf finds by their shape (Models); the rest is not decoded | 55,488 resources | 0x141DC87D0, 0x1461CEB40 (0x145BC52E0) | 0x1407945C0, through 0x147528B18 to 0x140794690; root constructor 0x1407946F0 | converts to glTF |
+| 3 | zft | a fragment: it holds drawables, which vicerpf finds by their shape (Models), and the pieces the object is made of (Type 3 below) | 55,488 resources | 0x141DC87D0, 0x1461CEB40 (0x145BC52E0) | 0x1407945C0, through 0x147528B18 to 0x140794690; root constructor 0x1407946F0 | converts to glTF, the pieces to JSON, and back from either (src/fragment.rs) |
 | 4 | zdd | a dictionary of drawables | 48,584 resources | 0x141DC41A0, 0x1461CE930 (0x145BBD8B0) | 0x1423CC5C0, through 0x147528B08 to 0x1450EA770 | converts to glTF |
 | 5 | ztd | a dictionary of textures | 2,612 resources | 0x141DC8660, 0x1461CF7C0 (0x145BC3FC0) | 0x1423C5540 | converts to PNG or DDS, and back from either |
 | 6 | zbn | a tree of shapes: a root that holds child shapes, each a mesh of polygons (below) | 92,199 resources | 0x141E0D790, 0x1461CF5A0 (0x145C1CFE0) | 0x1423C6A90; root placed by 0x145034C90, which jumps to 0x14017DF60 | converts the triangles to glTF |
 | 7, 8, 9, 10 | zbd, zpd, zbs, zsd | not known: no entry has the types | none | none: only the table 0x1462FCD30 refers to the extensions | | lists |
 | 11 | zmt | data described by a schema: a PSO resource, or a PSIN or RBF0 file | 28,328 resources, 20,284 files (156 of them raw deflate, in data.rpf's credits archive) | constructed by the call at 0x145C0B5BA (0x141CA01B0, 0x142221C50), 0x1461CF6B0, written by 0x141CA01B0 (0x141CA01C1) | 0x142221460: a resource is placed by 0x140465A70; a file goes to 0x1409DF920, which reads it as PSIN when it starts with `PSIN` | PSIN and RBF0 files and the resources to XML and back |
 | 12, 13 | zsc, zcs | not known: no entry has the types | none | none: only the table 0x1462FCD30 refers to the extensions | | lists |
-| 14 | zdatb | a file the store keeps as it is: nothing is placed (below) | 2 files | 0x145C7C920, 0x146554B30 (0x145C7C8C0, the second of its two writes, at 0x145C7C907) | 0x143E3F880 | lists |
-| 15 | zbdr | blobs in the physical block, one transform each, named like a drawable; the blobs are not decoded (below) | 250,434 resources | 0x145BA61F0, 0x1461CF8D0 (0x145BA61C0) | 0x1404B2140, through 0x147528D30 to 0x1404B2160; root constructor 0x1404B21C0 | lists |
-| 16 | zbdd | a dictionary with the hashes of a drawable dictionary, whose elements name type-15 entries (below) | 22,382 resources | 0x145B92BD0, 0x1461CF9F0 (0x145B92BB0) | 0x140935880, through 0x147528D40 to 0x1409358A0 | lists |
-| 17 | zbft | the root of type 15, named like a fragment (below) | 22,440 resources | 0x145BA62D0, 0x1461CFB10 (0x145BA62A0) | 0x141F6DC90, through 0x147528D50 to 0x1404B2160, the function of type 15 | lists |
+| 14 | zdatb | a file the store keeps as it is: nothing is placed (below) | 2 files | 0x145C7C920, 0x146554B30 (0x145C7C8C0, the second of its two writes, at 0x145C7C907) | 0x143E3F880 | to JSON (src/tables.rs) |
+| 15 | zbdr | the ray tracing trees of a drawable, one for each model, named like it (below) | 250,434 resources | 0x145BA61F0, 0x1461CF8D0 (0x145BA61C0) | 0x1404B2140, through 0x147528D30 to 0x1404B2160; root constructor 0x1404B21C0 | to JSON (src/raytrace.rs) |
+| 16 | zbdd | a dictionary with the hashes of a drawable dictionary, whose elements name type-15 entries (below) | 22,382 resources | 0x145B92BD0, 0x1461CF9F0 (0x145B92BB0) | 0x140935880, through 0x147528D40 to 0x1409358A0 | to JSON (src/raytrace.rs) |
+| 17 | zbft | the same as type 15 for a fragment (below) | 22,440 resources | 0x145BA62D0, 0x1461CFB10 (0x145BA62A0) | 0x141F6DC90, through 0x147528D50 to 0x1404B2160, the function of type 15 | to JSON (src/raytrace.rs) |
 | 18 | zvert | a dictionary of vertex buffers | 611 resources | 0x145978780, 0x1461CFC30 (0x141C88F90) | 0x1423C5010; root constructor 0x1443C70F0 | converts to glTF points |
 
 - The six pointers 0x147528AF8 to 0x147528D50 are set together by 0x141D65F10.
@@ -813,47 +813,47 @@ other PSO resources) does not apply to them, and vicerpf lists them:
 
 | Type | Extension | Holds | Entries | Store: constructor, handler vtable | Place function (slot +0x18) | vicerpf |
 |---|---|---|---|---|---|---|
-| 64 | mrf | files: `MoVE`, version 19 and a header of eight u32; the store reads them from memory (Types 64, 104 and 105 below) | 443 files | 0x145BBBC60, 0x1461CF240 (0x145BBBC00) | 0x1423C74A0 | lists |
+| 64 | mrf | files: `MoVE`, version 19 and a header of eight u32; the store reads them from memory (Types 64, 104 and 105, and Animation network, below) | 443 files | 0x145BBBC60, 0x1461CF240 (0x145BBBC00) | 0x1423C74A0 | JSON, both ways (src/movenet.rs) |
 | 65 | cut | no entry | none | none | | |
-| 66 | gfx | files that begin `GFX` and the byte 0x2A, then their length (15 of 15; Type 66 below) | 87 files | 0x145C6C4C0, 0x1465689A0 (0x145C6C480) | 0x144033BD0 | lists |
-| 67 | zcd | a resource (Type 67 below) | 62,384 resources | 0x145BADF30, 0x1461CE500 (0x145BADE10) | 0x14023C3F0 | lists |
+| 66 | gfx | files: menus, Flash movies with another first word (Type 66 and Menus below) | 87 files | 0x145C6C4C0, 0x1465689A0 (0x145C6C480) | 0x144033BD0 | SWF, both ways (src/menu.rs) |
+| 67 | zcd | a resource (Type 67 and Clips below) | 62,384 resources | 0x145BADF30, 0x1461CE500 (0x145BADE10) | 0x14023C3F0 | JSON (src/animdict.rs); takes an edited glTF back |
 | 68 | zld | no entry | none | none | | |
-| 69 | zpmd | a resource: a named dictionary of nodes, as type 78 (Types 78, 69, 109, 67, 70 and 102 below) | 1 resource | 0x145B92B00, 0x1461CF460 (0x145B92AE0) | 0x145AEB550 | lists |
-| 70 | zpm | a resource: a named dictionary of the shape of type 67 (Types 78, 69, 109, 67, 70 and 102 below) | 8,443 resources | 0x145B54EA0, 0x1461D1130 (0x145B54D80) | 0x14088ABA0 | lists |
+| 69 | zpmd | a resource: a named dictionary of nodes, as type 78 (Types 78, 69, 109, 67, 70 and 102, and Motion matchers and pose sets, below) | 1 resource | 0x145B92B00, 0x1461CF460 (0x145B92AE0) | 0x145AEB550 | to JSON (src/matcher.rs) |
+| 70 | zpm | a resource: a named dictionary of the shape of type 67 (Types 78, 69, 109, 67, 70 and 102, and Motions, below) | 8,443 resources | 0x145B54EA0, 0x1461D1130 (0x145B54D80) | 0x14088ABA0 | JSON (src/motion.rs) |
 | 71 | zed | no entry | none | none | | |
-| 72 | zpt | a resource: four objects and two tables of chains (Type 72 below) | 226 resources, 223 with a physical block | 0x145C37770, 0x146306520 (0x145C37660) | 0x1429816E0 | lists |
+| 72 | zpt | a resource: four objects and two tables of chains (Type 72, and Particle effects, below) | 226 resources, 223 with a physical block | 0x145C37770, 0x146306520 (0x145C37660) | 0x1429816E0 | to JSON, and an edited one back (src/particles.rs) |
 | 73 | zmap | a PSO resource (Type 73 below) | 166,072 resources, 138,827 with a physical block | 0x145BECA30, 0x1461CED80 (0x145BEC8B0) | 0x1404659B0 | to XML and back |
 | 74 | ztyp | a PSO resource: `0DRP` at +0x10 in 20 of 20, root structure ids from 1 to 32; the place function places the root with 0x140465A70, as type 73's does | 6,308 resources | 0x145BB1EE0, 0x1461CEEA0 (0x145BB1EA0) | 0x144E8B270 | to XML and back |
 | 75, 76 | zch, zldb | no entry | none | none | | |
-| 77 | zjd | a resource: a dictionary of hashes and elements (Types 77 and 86 below) | 3 resources | 0x145CA7860, 0x1461D05C0 (0x1423C2D20, at 0x1423C3863) | 0x145966D60 | lists |
-| 78 | zad | a resource: a named dictionary of nodes, each node an object that names a `.anim` (Types 78, 69, 109, 67, 70 and 102 below) | 25,608 resources | 0x145BAE100, 0x1461CE610 (0x145BADFE0) | 0x1423CD670 | lists |
-| 79 | znv | a resource (Type 79 below) | 27,644 resources | 0x142575FD0, called at 0x143A8DE01; 0x1461FD2B0, written by the constructor | 0x14157C800 | converts the polygons to glTF |
+| 77 | zjd | a resource: a dictionary of hashes and elements (Types 77 and 86 below) | 3 resources | 0x145CA7860, 0x1461D05C0 (0x1423C2D20, at 0x1423C3863) | 0x145966D60 | to JSON (src/jointlimit.rs) |
+| 78 | zad | a resource: a named dictionary of nodes, each node an animation as a clip has it (Types 78, 69, 109, 67, 70 and 102, and Clips, below) | 25,608 resources | 0x145BAE100, 0x1461CE610 (0x145BADFE0) | 0x1423CD670 | JSON (src/animdict.rs); takes an edited glTF back |
+| 79 | znv | a resource (Type 79 below) | 27,644 resources | 0x142575FD0, called at 0x143A8DE01; 0x1461FD2B0, written by the constructor | 0x14157C800 | to JSON and glTF |
 | 80 to 85 | znvs, zpl, znd, zvr, zwr, znh | no entry | none | none | | |
-| 86 | zfd | a resource: a dictionary of hashes and elements (Types 77 and 86 below) | 11 resources | 0x145CA77B0, 0x1461D0160 (0x1423C2D20, at 0x1423C372E) | 0x14583ECE0 | lists |
+| 86 | zfd | a resource: a dictionary of hashes and elements (Types 77 and 86 below) | 11 resources | 0x145CA77B0, 0x1461D0160 (0x1423C2D20, at 0x1423C372E) | 0x14583ECE0 | to JSON and back (src/framefilter.rs) |
 | 87 | zas | a PSO resource: `0DRP` at +0x10 in 20 of 20, root structure ids from 1 to 36 | 15,067 resources | 0x141CA01B0, called at 0x142B8FE37; 0x1461CF6B0, written by 0x141CA01B0 | 0x142221460 | to XML and back |
-| 88 | zsm | a resource (Type 88 below) | 40,019 resources, 20,046 with a physical block | 0x141DB51A0, 0x14633DA60 (0x145BAC0B0) | 0x142BAEC50 | lists |
+| 88 | zsm | a resource (Type 88, and Moving cloth and hair, below) | 40,019 resources, 20,046 with a physical block | 0x141DB51A0, 0x14633DA60 (0x145BAC0B0) | 0x142BAEC50 | to JSON and glTF (src/cloth.rs) |
 | 89 | zscript | a resource: a root with arrays of records (Type 89 below) | 746 resources | 0x145CD9BA0, 0x146309050 (0x1429918F0) | 0x142994AA0 | lists |
 | 90, 91, 92 | zascript, zsma, iasf | no entry | none | none | | |
 | 93 | zfc | PSIN files (20 of 20) | 211 files | 0x141CA01B0, called at 0x1459A86BE; 0x1461CF6B0, written by 0x141CA01B0 | 0x142221460 | PSIN to XML and back |
 | 94 | zlfc | PSIN files (20 of 20) | 80 files | 0x141CA01B0, jumped to at 0x1459A86DB; 0x1461CF6B0, written by 0x141CA01B0 | 0x142221460 | PSIN to XML and back |
-| 95 | zcg | a resource: one block of bytes (Types 95 and 114 below) | 518 resources | 0x145B8CFA0, 0x14633C920 (0x145B8CF70) | 0x141FCA920 | lists |
-| 96 | zasd | a file: an object at its start with a table of 30,683 offsets the store turns into pointers (Type 96 below) | 1 file | 0x145CEFEC0, 0x14633C800 (0x142B8FB20) | 0x145AD02B0 | lists |
+| 95 | zcg | a resource: a compute graph, a list of matrix commands (Types 95 and 114 below) | 518 resources | 0x145B8CFA0, 0x14633C920 (0x145B8CF70) | 0x141FCA920 | to JSON (src/graph.rs) |
+| 96 | zasd | a file: an object at its start with a table of 30,683 offsets the store turns into pointers (Type 96 below) | 1 file | 0x145CEFEC0, 0x14633C800 (0x142B8FB20) | 0x145AD02B0 | to JSON (src/zasd.rs) |
 | 97, 98 | rdb, zfbs | no entry | none | none | | |
-| 99 | zcps | a resource: two records of array pointers (Type 99 below) | 98 resources | 0x145CF1850, 0x14633D7E0 (0x142B94140) | 0x141855600 | lists |
-| 100 | zsp | a resource: a hash map and an array (Type 100 below) | 27,482 resources | 0x14257B340, 0x1461FD4E0, written by the constructor | 0x1412E82B0 | lists |
-| 101 | ztsl | a resource: a buffer of 4-byte elements in the physical block (Types 101, 103 and 114 below) | 5 resources, 5 with a physical block | 0x145B92CD0, 0x14633A6C0 (0x145B92CB0) | 0x14582EA60 | lists |
-| 102 | zmmd | a resource: a named dictionary of the shape of type 67 and one more level (Types 78, 69, 109, 67, 70 and 102 below) | 142 resources | 0x145B40DF0, 0x1461D1380 (0x145B40CD0) | 0x141697CC0 | lists |
-| 103 | zfid | a resource: a buffer of 4-byte elements in the physical block (Types 101, 103 and 114 below) | 6,762 resources, 6,762 with a physical block | 0x145BA6990, 0x14633A570 (0x145BA6960) | 0x140CDF750 | lists |
-| 104 | zmsk | files of 1 to 4 parts of records and u16 values; the store reads them from memory (Types 64, 104 and 105 below) | 1,476 files | 0x145BBBB50, 0x1461CEC60 (0x145BBBAF0) | 0x1423CBA60 | lists |
+| 99 | zcps | a resource: two records of array pointers (Type 99 below) | 98 resources | 0x145CF1850, 0x14633D7E0 (0x142B94140) | 0x141855600 | to JSON (src/graph.rs) |
+| 100 | zsp | a resource: an octree of free space (Free space (type 100) below) | 27,482 resources | 0x14257B340, 0x1461FD4E0, written by the constructor | 0x1412E82B0 | JSON (src/freespace.rs) |
+| 101 | ztsl | a resource: how the normals of a face follow from its vertices (Face normals (type 101) below) | 5 resources, 5 with a physical block | 0x145B92CD0, 0x14633A6C0 (0x145B92CB0) | 0x14582EA60 | JSON (src/faceshape.rs) |
+| 102 | zmmd | a resource: a named dictionary of the shape of type 67 and one more level (Types 78, 69, 109, 67, 70 and 102, and Motion matchers and pose sets, below) | 142 resources | 0x145B40DF0, 0x1461D1380 (0x145B40CD0) | 0x141697CC0 | to JSON (src/matcher.rs) |
+| 103 | zfid | a resource: an offset for each vertex of a head (Face shapes (type 103) below) | 6,762 resources, 6,762 with a physical block | 0x145BA6990, 0x14633A570 (0x145BA6960) | 0x140CDF750 | JSON (src/faceshape.rs) |
+| 104 | zmsk | files: the kinds of deep surface on a tile of the map; the store reads them from memory (Types 64, 104 and 105, and Surface mask (type 104), below) | 1,476 files | 0x145BBBB50, 0x1461CEC60 (0x145BBBAF0) | 0x1423CBA60 | PNG and JSON (src/surfacemask.rs) |
 | 105 | zhdat | files: `PAMH`, a 64 x 64 grid over a box and its data; the store reads them from memory (Types 64, 104 and 105 below) | 1,476 files | 0x145BBBD70, 0x146206990 (0x145BBBD10) | 0x14264E210 | converts the highest heights to PNG |
 | 106, 107 | znmd, zsmm | no entry | none | none | | |
 | 108 | zascd | a PSO resource (Type 108 below) | 32,878 resources | 0x142227710, 0x14633C5E0 (0x142227670) | 0x142221460 | to XML and back |
-| 109 | zrd | a resource: a named dictionary of nodes, as type 78 (Types 78, 69, 109, 67, 70 and 102 below) | 4 resources | 0x145CA7910, 0x1461D1FA0 (0x1423C2D20, at 0x1423C3A12) | 0x14591ACA0 | lists |
-| 110 | zsmam | a resource: five hash maps (Type 110 below) | 5 resources | 0x145BAC0F0, 0x14633D950 (0x145BAC0B0) | 0x1458C1AA0 | lists |
+| 109 | zrd | a resource: a named dictionary of nodes, as type 78 (Types 78, 69, 109, 67, 70 and 102, and Type 109, below) | 4 resources | 0x145CA7910, 0x1461D1FA0 (0x1423C2D20, at 0x1423C3A12) | 0x14591ACA0 | to JSON (src/rig.rs) |
+| 110 | zsmam | a resource: five hash maps (Type 110 below) | 5 resources | 0x145BAC0F0, 0x14633D950 (0x145BAC0B0) | 0x1458C1AA0 | to JSON (src/cloth.rs) |
 | 111 | zldbmt | a text table, a PSO resource (Type 111 below) | 30,511 resources | 0x141CA01B0, called at 0x145BBDB18; 0x1461CF6B0, written by 0x141CA01B0 | 0x142221460 | to JSON and back |
 | 112 | znmd | no entry | none | none | | |
 | 113 | zkit | a PSO resource: `0DRP` at +0x10 in 20 of 20, root structure id 9 in 18 | 2,715 resources | 0x141CA01B0, called at 0x141ED3AF1; 0x1461CF6B0, written by 0x141CA01B0 | 0x142221460 | to XML and back |
-| 114 | zcgc | a resource: a buffer in the physical block, or a block of bytes (Types 95 and 114, and 101, 103 and 114 below) | 518 resources, 490 with a physical block | 0x145B8D050, 0x14633D6B0 (0x145B8CF70) | 0x141621400 | lists |
+| 114 | zcgc | a resource: the constants of a compute graph, in the physical or the virtual block (Types 95 and 114, and 101, 103 and 114 below) | 518 resources, 490 with a physical block | 0x145B8D050, 0x14633D6B0 (0x145B8CF70) | 0x141621400 | with its graph (src/graph.rs) |
 | 115 | zcov | a PSO resource: `0DRP` at +0x10 in 20 of 20, root structure id 3 in 17 and 2 in 3 | 8,415 resources | 0x141CA01B0, called at 0x1459215EA; 0x1461CF6B0, written by 0x141CA01B0 | 0x142221460 | to XML and back |
 
 - The 19 types without a store (65, 68, 71, 75, 76, 80 to 85, 90, 91, 92, 97, 98, 106, 107, 112; 106 and
@@ -886,6 +886,86 @@ entries (`vicerpf cat`) showed, with the entries looked at and how many agreed. 
 the virtual (V+) or the physical (P+) block (Resources). "Not decoded" means the bytes were seen and not
 understood. The parts of types 6, 15 and 17, 67, 79 and 88 end with what of them is decoded and what is
 not.
+
+#### Type 3 (zft): the pieces (src/fragment.rs)
+
+A fragment holds one or more drawables (Models, below) and says which pieces the object is made of, what it takes to break
+them off and how they move on each other. All 55,488 fragments read. 45,390 have pieces, 10,098 are only drawables.
+
+| offset | in the root (0x100 bytes) |
+|---|---|
+| +0x10 | pointer to the physics object |
+| +0x18 | pointer to the drawables, 0x110 bytes each, u16 count at +0x30. The first is the model. The second is the damaged model: its name (drawable +0xC0) is `damaged` in 728 of 736 files. In the other 8, all vehicles, it has no name |
+| +0x20 | pointer to the groups, 0x70 bytes each, i16 count at +0x34. The u16 at +0x32 is how many of them have no parent. Those come first |
+| +0x28 | pointer to the parts, 0x50 bytes each, u16 count at +0x36 |
+| +0x38 | pointer to {pointer, u16 count at +0x10}: shapes on a bone, 0x40 bytes each. 269,524 shapes. What they are for is not known |
+| +0x40 | the joints, made when the object is created (0x1453E13A0) |
+| +0x50 | pointer to {pointer, u16 count at +8}: links between two groups, 0x18 bytes each. 1,160 in 61 files |
+| +0x58 | pointer to {u32, u32 count, pointer} of pairs of u16, in 223 files. Not known |
+| +0x90 | pointer to a 3x4 matrix for each bone, no turn and no move in 54,864 of 54,941 |
+| +0x98 | pointer to the glass panes, 0x1A0 bytes each, u8 count at +0xDA |
+| +0xA0 | pointer to the vehicle cage, below. In 21,541 files |
+| +0xA8 | pointer to the name, the file's own in 55,488 of 55,488 |
+| +0xB8 | u32 flags, partly worked out again at load (0x1455B1870) |
+| +0xBC | f32 the strength of a part without a group (0x1457C4B80) |
+| +0xF0 | pointer to the vehicle windows, below. In 740 files |
+
+**A group** is what comes off in one piece. There are 183,003.
+
+| offset | in a group |
+|---|---|
+| +0x00 | u64 flags: bit 1 it has a glass pane. With bit 0 or 19 it takes damage even if +0x2E is 0 |
+| +0x08, +0x10 | u32 joaat of its bone's name, i16 number of the bone |
+| +0x14, +0x18 | i16 first child group or -1, u16 number of child groups |
+| +0x16 | i16 parent group or -1. Always a lower number than its own |
+| +0x1A to +0x20 | four u16, where its parts start and end: normal ones from +0x1A to +0x1C, those of state 1 to +0x1E, those of state 2 to +0x20. 6,290 parts are of state 1 and none of state 2. When the game uses state 1 is not known |
+| +0x28 | half, the strength: what it takes to break it off. Below 0 it never breaks (42,454). The unit is not known |
+| +0x2A, +0x2C | half, the share of a force that goes on to its parent, and from the parent to it (0x145168770) |
+| +0x2E | half, above 0 it takes damage |
+| +0x30 | half, the least damage that counts (0x140295EA0) |
+| +0x32 | half, its health when whole (0x140295980) |
+| +0x40 | half, a second strength, below 0 when there is none. 2,450 groups have it |
+| +0x62 | u16 number of its glass pane. The pane's own group number at +0x170 is old data in 4 of 1,135 |
+| +0x66, +0x68 | half and u16, worked out by the game's tools: the least force on this group that breaks something, and the group that breaks. vicerpf works both out again as 0x145168770 does and gets the file's own in 183,003 of 183,003 |
+
+**A part** has the weight and the shape. There are 479,937.
+
+| offset | in a part |
+|---|---|
+| +0x00, +0x10 | quaternion and position |
+| +0x20 | 3 f32 inertia |
+| +0x2C | f32 mass. The normal parts add up to the total mass in 45,390 of 45,390. In kg by the look of it: a car has 1,565, a door 113, a road sign 14 |
+| +0x30 | pointer to its shape (Type 6, below) |
+| +0x48 | u16 group |
+| +0x4A | u16 number of its shape in the physics object, 0xFFFF for a part of state 1 |
+
+The physics object (0xD0 bytes) has the name at +0x18, the shape that holds the parts' shapes at +0x20, the inertia at +0x40, the
+total mass at +0x4C, and 1 over each of the four at +0x50.
+
+**The joints** hang off the first drawable, at +0x90. The game looks them up by the bone's hash (0x14269C160).
+
+| offset | in the joint data |
+|---|---|
+| +0x1C, +0x20 | u32 count and pointer: swing limits, 0x90 bytes each, laid out as a limit of type 77 (below). 4,726 |
+| +0x2C, +0x30 | the same: turn limits, 0x30 bytes each. 4 f32 least, 4 f32 most, in radians, the u32 bone at +0x20 |
+| +0x3C, +0x40 | the same: slide limits, 0x30 bytes each, in metres |
+
+The bone says which axes are free: at +0x40 of the bone, 1, 2 and 4 to turn round x, y and z, and 0x10, 0x20 and 0x40 to slide along them.
+8 is set on a bone with a turn limit and 0x80 on one with a slide limit (55,202 of 55,202 bones). A group with a parent and no
+limit is fixed to it until it breaks off (0x1453E13A0).
+
+A link has two group numbers, u16 at +0x10 and +0x12. The half at +0x14 looks like a strength, not shown. 608 of the 1,160 tie two groups
+that are not parent and child.
+
+A shape on a bone has a quaternion, a position at +0x10, the pointer to its shape at +0x20 and the bone's hash at +0x38.
+
+**The vehicle windows** start with `HWGV`, a u16 count at +6 and from +0x0C a pair for each: u32 part and u32 offset from the start. There, after
+a 4x4 matrix, is `CWGV`, with a u16 width at +0x48 and height at +0x4A. How the rows after it are packed is not known.
+
+**The vehicle cage** (0x150 bytes) has points (3 f32 each, at +0x40), cells of 8 points and 6 neighbours (16 u16, at +0x60) and sections
+of cells (0x16 bytes, at +0x30). It covers the body, so it could be what bends it. That is not shown, and vicerpf does not write it out.
+
+Not known: the root's +0x60 to +0x88 and +0xC0 to +0xE8, a group's +0x34 to +0x3E and +0x46 to +0x5E, most of a glass pane, and a part's flags at +0x38 to +0x44.
 
 #### Type 6 (zbn): shapes
 
@@ -980,45 +1060,81 @@ data; for this store (handler vtable 0x146554B30) that is 0x145EFEB70, `mov rax,
 the start itself. 0x145DC0D50 then files that address under the entry's slot in a table at store +0xC8.
 The code that reads the contents was not found.
 
-Both entries are files. The one in data.rpf (1,280 bytes): u32 +0x04 is the file's size; u16 +0x0E is
-0x330, where a pool of 8 texts ending in 0 starts, and u16 +0x0C 67, the pool's length; u32 +0x18 is 8;
-from 0x3C0 follow 8 records of 40 bytes: u32 the joaat of the pool's text in the same place, u16 a
-length, then that many bytes of another text (8 of 8). The bytes 0x1A8 to 0x32F are 0xCD. The one in
-story000_script.rpf (672,576 bytes): u32 +0x04 is its size too; the rest is not decoded.
+Both entries are files, one in data.rpf (1,280 bytes) and one in story000_script.rpf (672,576 bytes). What they hold:
+Small tables, below.
 
-#### Types 15 and 17 (zbdr, zbft): blobs and their transforms
+#### Ray tracing trees (types 15 and 17) (zbdr, zbft; src/raytrace.rs)
 
-Both place functions end in 0x1404B2160, which calls the root constructor 0x1404B21C0. It writes the
-object vtable 0x1465F6488, fixes the pointers +0x18, +0x20 and +0x28 (0x144DA62A0) and +0x30 and +0x38
-(0x140038160), moves a +0x20 that lies in the range starting at `[0x149E1DAC0]`, `[0x149E1DAC8]` bytes
-long, to the same place in the range at `[0x149E1DAD0]` (0x1404B2203 to 0x1404B222C), and in the u16 at
-+0x12 clears bit 1 and sets bit 2.
+What the ray tracing hardware searches to find the triangle a ray hits: boxes in boxes, with triangles in the lowest ones. A file has
+one tree for each model of a drawable (type 15) or a fragment (type 17). It has the triangles' numbers and no positions. The game takes
+those from the model when it loads the tree. All 272,874 files of build 1.0.2.1 read, and every byte that is not 0 belongs to a part the reader
+knows. They hold 277,067 models with 2,050,678,466 triangles in 427,837,458 boxes. No triangle is there twice.
+
+**A model with no file works, by the game's code.** I have not seen it in the game. The game then builds the tree itself from the model's
+buffers (0x143266060, 0x140291A00, 0x144EE12F0). It does the same when the file does not fit: 0x140037B90 compares the hash
+at +0x40 with one of the drawable's geometries. So a new or changed model needs no file, and no file is safer than a wrong one. Some of the
+game's own do not fit either: 14 of 30 terrain files (`*_hd`) that I compared.
 
 The entries are in core_bvh4.rpf (249,207 of type 15, 22,430 of type 17) and shared_minigame000_bvh4.rpf
 (1,227 and 10), in archives named like those of levels.rpf with `_bvh` added, and each is named like a
 drawable (type 15) or a fragment (type 17) there: `core_bvh4.rpf/levels/americas/vehicles/
 vehicles_cars_pickup_bvh.rpf/picador_hi.zbft` beside `levels.rpf/levels/americas/vehicles/
-vehicles_cars_pickup.rpf/picador_hi.zft`. The root, from a sample of 121 entries (36 of type 15 and 40 of
-type 17 of that pickup archive, 25 and 20 of type 15 of a terrain and an interior archive of core_bvh4.rpf,
-which ones was not recorded; all agreed):
+vehicles_cars_pickup.rpf/picador_hi.zft`.
+
+The root, 0x50 bytes (0x1404B21C0):
 
 | Offset | Type | Meaning |
 |---|---|---|
 | 0x08 | pointer | the page map |
-| 0x10 | u16 | N, the number of blobs (counts below) |
-| 0x12 | u16 | 0 in the file |
-| 0x18 | pointer | N records of 8 bytes: u32 a blob's size in bytes, then 4 bytes not decoded |
-| 0x20 | pointer | into the physical block, where the blobs are (P+0 in the entries looked at closer). The sizes add up to no more than the physical block, which is less than 64 KiB longer |
+| 0x10 | u16 | N, the number of models (counts below) |
+| 0x18 | pointer | N records of 8 bytes, below |
+| 0x20 | pointer | the start of the physical block, where the trees are, one after another |
 | 0x28, 0x30 | pointer | N u64 each, all 0 in the file |
-| 0x38 | pointer | N records of 48 bytes (at V+0x50 in the entries looked at closer): three rows of four floats; in those a rotation in the first three columns and 0 in the fourth |
-| 0x40 | u64 | not known; not a name64 of the name list |
+| 0x38 | pointer | N matrices of three rows of four floats, at V+0x50: the rotation the tree is built under, with 0 in the fourth column. The bounds are in the turned space. 93,647 are not the identity |
+| 0x40 | u64 | the hash of the drawable's geometries (0x1408655B0) plus 6 |
 
-The virtual block is `0x50 + 48 N + 3 * (8 N rounded up to 16) + 32` bytes: the root, the N matrices at
-V+0x50, the arrays of +0x18, +0x28 and +0x30, and a 32-byte page map, which comes right after the
-matrices when N is 1 and last in the entries with N = 3, 6 and 25 looked at. N at +0x10 agreed with the
-virtual size in 42 of 42 entries read: up to three of each type and virtual size in the two archives,
-and three of the ten type-15 entries with three chunks instead of two. So the listings (`ls -r --json`)
-of core_bvh4.rpf and shared_minigame000_bvh4.rpf give N for every entry, by its virtual size:
+A record is a u64:
+
+| Bits | Meaning |
+|---|---|
+| 0 to 37 | the tree's size in bytes, a multiple of 256. 0 in 19 models, which have no tree |
+| 38, 39 | 0, 1 or 2. Not known |
+| 40 to 49 | the number of geometries |
+| 50 to 53 | the model's place in its level of detail |
+| 54, 55 | the level of detail |
+| 56 to 63 | not known. It looks like what the tree costs to search, a guess |
+
+A tree starts with 0x100 bytes: u64 at +0x20 its size, u64 at +0x28 that size without these 0x100, the rest 0. Then comes this, from which all offsets below count:
+
+| Offset | Type | Meaning |
+|---|---|---|
+| 0x00 | u32 | 0x81020006. Bit 18 says the tree can be updated, and no file has it |
+| 0x04 | u32 | E, the size of the tree in 64 bytes. 64 bytes with the levels come after it |
+| 0x08 | u32 | a CRC-32 of what the tree was built from |
+| 0x0C | u32 | the number of leaves |
+| 0x10, 0x1C | 3 f32 each | the lowest and the highest corner |
+| 0x28 | u32 | where the boxes are: after the leaves, at a multiple of 128 |
+| 0x30 | u32 | a pointer to the root |
+| 0x34 | u32 | where the leaves are |
+| 0x38 | i32 | where the game writes each node's parent. 0 in the file. It can be before the tree |
+| 0x3C | u32 | 0x7F7F7F, or bit 31 and a scale for each axis |
+
+- A pointer to a node is its offset / 64 << 3, plus its kind: 0 a leaf, 4 a box with half floats (64 bytes), 5 a box with whole ones (128 bytes).
+- Leaves have 64 bytes each once loaded. In the file every 2,048 of them are packed at the start of their 128 KiB, field by field: u24 geometry, u8 flags (0x80 two triangles,
+  1 opaque), u24 first triangle, u24 second triangle (0xFFFFFF none), u8 order of the corners. In each byte of the order,
+  the low 4 bits are for the first triangle: two bits each say where corners 0 and 1 go. The high 4 are for the second.
+- All triangles of a geometry are opaque or none are. Compared with the drawables, 2,546 of 2,546 solid geometries are opaque and 85 of 85 cut-out ones are not.
+  See-through and decal ones are left out.
+- Boxes come level by level, the lowest first, and in a level those with whole floats first. Every 64 of them are packed at the start of
+  their place: a u32 each with the number of children (1 to 4) << 24 and six bits for each child, then the pointers to all children, then the bounds
+  whose bit is set. The game works out the other bounds from the triangles. When a bound has to be given is not known.
+- The levels end the 64 bytes after the tree: L at E * 64 + 0x3C, and before it L pairs of u32, where the boxes with whole floats and those with half
+  ones end, counted from the first box. The highest level has one box, the root.
+- A tree of one leaf has no boxes and L is 0. The root is the leaf. 16 files are like that.
+
+`vicerpf convert` writes what a tree covers, not its boxes: the hash, and for each model its bounds, rotation, and its geometries with their number of triangles.
+
+The virtual block is `0x50 + 48 N + 3 * (8 N rounded up to 16) + 32` bytes, so the listing gives N for every entry:
 
 | N | Virtual size | Type 15 | Type 17 |
 |---|---|---|---|
@@ -1033,11 +1149,6 @@ of core_bvh4.rpf and shared_minigame000_bvh4.rpf give N for every entry, by its 
 | 25 | 1936 | 0 | 1 |
 | 89 | 6544 | 2 | 1 |
 
-Decoded: the root (the constructor 0x1404B21C0 and the data), the number of blobs N and their sizes, the
-48-byte transforms, and N from the virtual size. Not decoded: the blobs themselves (their format), the
-second u32 of each size record, the u64 at +0x40, and what the ranges at `[0x149E1DAC0]` and
-`[0x149E1DAD0]` that 0x1404B21C0 moves +0x20 between are.
-
 #### Type 16 (zbdd): which type-15 entry goes with which drawable
 
 0x1409358A0 (where the place function leads, in the table above) writes the object vtable 0x14619BB68
@@ -1046,6 +1157,8 @@ shape of a texture dictionary. Each element is placed by 0x140935950, which fixe
 the element to 0x140935A80: the object vtable 0x1465F6488 (that of type 15's root), then 0x140935AC0 on
 the element's +0x18, which fixes that pointer and passes what it points at to 0x1404B21C0, type 15's
 root constructor.
+
+All 22,382 files read, with 130,496 drawables: the hashes at +0x20 are sorted, u64 +0x18 is 1, and an element is 0 but for the name64 at +0x10.
 
 From the first 120 of the 285 type-16 entries of core_bvh4.rpf's terrain archive n05_w09_n08_w12_bvh.rpf:
 no physical block in any; the two counts are equal; the elements are 32 bytes, one after another; +0x08
@@ -1114,9 +1227,7 @@ pointer at +0x10 fixed by 0x140B59340). The byte +0x1A then chooses one of five 
 In 150 resources of each of the two largest archives of packs.rpf's secondary motion folder (all of
 type 88) the byte +0x1A is 3 in 136, 2 in 110, 5 in 52 and 1 in 2.
 
-Decoded: which layout the byte +0x1A picks and the pointers each layout's constructor fixes (0x140B58C40,
-0x140B59310, the table 0x146765C88). Not decoded: the layouts' other fields and what the pointers lead
-to, and the physical block that 20,046 of the 40,019 have.
+Its fields are in Moving cloth and hair (type 88) below.
 
 #### Type 108 (zascd)
 
@@ -1147,17 +1258,17 @@ From 41 resources (1 of navmeshes1.rpf, 40 of navmeshes4.rpf; no physical block 
   +0x10 a table of 16 bytes a page `{ u64 pointer, u32 elements in the page }`, +0x18 the index of each
   page's first element (u32 each), u32 +0x20 the number of pages. The first-index table agrees with the
   page counts in 40 of 40 for all four.
-- The elements: +0x70 6 bytes each (38 of 40; the other two have pages that do not follow each other),
-  and their number is u32 +0xC0 of the root (40 of 40); +0x80 2 bytes each (38 of 40); +0x88 12 bytes
-  each (40 of 40), as many as +0x80 (40 of 40); +0x98 44 bytes each (40 of 40), and their number is u32
-  +0xC4 of the root (40 of 40). What the elements hold: World data on a tile, Navmesh, below.
-- +0xA0 points at a structure that 0x141F899D0 passes on to 0x1404414E0; it starts with the navmesh's box
-  (Navmesh, below), the rest not decoded.
+- The elements: +0x70 6 bytes each, as many as u32 +0xC0 of the root; +0x80 2 bytes each; +0x88 12 bytes each, as many as
+  +0x80; +0x98 44 bytes each, as many as u32 +0xC4. A page is 0x4000 bytes and an element never crosses one. What the
+  elements hold: World data on a tile, Navmesh, below.
+- +0xA0 points at a search tree of the polygons. Its first node starts with the navmesh's box. A node is 0x60 bytes: its box
+  as two vec4 (minimum +0x00, maximum +0x10), the same box as six i16 in metres (+0x20), a leaf (+0x2C) or up to four
+  children (+0x34). A leaf is 0x20 bytes: +0x08 a pointer to u16 polygon numbers, +0x18 u32 how many.
+- +0xA8 points at u32 +0xD4 links of 32 bytes, +0xB8 at u32 +0xDC movable objects of 96 bytes, +0xB0 at u32 +0xD8 link
+  numbers (u16), which the polygons point into. +0x78 has the vertices as vec4 when bit 0 of the flags is off.
+- u32 +0x10 is flags: bit 0 the vertices are packed, bit 1 it has links, bit 2 it is a vehicle's, bit 3 it has water.
 
-Decoded: the root's pointer fields (the constructor 0x14157C9F0), and the paged arrays' layout, element
-sizes and counts (from the data), and the vertices, indices and polygons (Navmesh, below). Not decoded: the
-rest of the elements and of the structure at +0xA0, the fields +0x78, +0xA8 to +0xB8 and +0xE0, and the floats +0x20 to +0x67 beyond the
-one entry looked at.
+Not known: +0xE0, u32 +0x14 (0x10015 in every file) and u32 +0xE8.
 
 #### Types 78, 69, 109 and 67, 70, 102 (zad, zpmd, zrd, zcd, zpm, zmmd): named dictionaries
 
@@ -1168,7 +1279,7 @@ through 0x14591ACC0 and 0x14591AD30). Each writes the object vtable 0x146560770 
 
 | Offset | Type | Meaning |
 |---|---|---|
-| 0x38 | pointer | the name, length u16 +0x40 (u16 +0x42 is the length + 1); when the byte +0x47 is negative the text is inline from +0x38 (0x140008D40) |
+| 0x38 | pointer | the name, length u16 +0x40 (u16 +0x42 is the length + 1); when the byte +0x47 is negative the text is inline from +0x38 (0x140008D40), and its length is that byte's low 7 bits (`sb_01_clip` with 0x8A in 413eb950de8e98fa.zcd) |
 | 0x48 | pointer | buckets, u32 +0x50 of them, each a chain of nodes `{ u32 key, u32, pointer, pointer to the next }`; the constructor passes each node's +0x08 to a function of its type: 0x144DB8290 (78), 0x145B67620 (69), 0x140FB7530 (109) |
 | 0x54 | u32 | set to 0 by the constructor |
 | 0x58 | u32 | the number of nodes (25 of 25 entries read of the three types); the byte +0x5F is 1 in all |
@@ -1180,8 +1291,9 @@ Type 78's root then gets the object vtable 0x1465603A8 (0x144DB826A), and so doe
 (0x145AEB5ED). In the 20 of type 78 (25,341 of the 25,608 are in story000.rpf, the rest in
 story000_restofworld.rpf) the buckets are 11 and the nodes 1 to 4; each node's object has 0 at +0x00
 and +0x08, a pointer back to the root at +0x18 and at +0x30 a text that ends `.anim`, whose file name
-without the extension has the node's key as its joaat (29 of 29 nodes). The rest of the object and what
-it points at are not decoded. Type 69 (its one entry): 11 buckets, one node. Type 109 (all 4): 29 to
+without the extension has the node's key as its joaat (29 of 29 nodes). The text ends at a zero byte, and
++0x38 holds no length. The object is an animation as a clip has it, 0x10 bytes in: its frames are at
++0x24, its sequences at +0x50 and its tracks at +0x60 (Clips, below). Type 69 (its one entry): 11 buckets, one node. Type 109 (all 4): 29 to
 2,591 buckets, 22 to 2,076 nodes. All of types 69 and 109 are in anim.rpf.
 
 The second level is type 67's root (0x14023C450; Type 67 above): the fields above (its node function
@@ -1205,28 +1317,102 @@ items +0xA0 (count u16 +0xA8) whose byte +0x0C of 1 makes them point at type-70 
 called at 0x141697F01), with a last set of buckets at +0xB0 (u32 +0xB8, chained through +0x08). In the
 20 read (all 142 are in anim.rpf): the name's joaat at +0x68 in 20 of 20, 11 buckets in each of the first two sets, items
 at +0x70 in 5 (u16 +0x78 is 0 in 15, 1 in 1, 2 in 2 and 4 in 2; over all 142 it is 0 in 114, 1 in 4, 2
-in 16 and 4 in 8), each item with the byte 0, and no item at +0xA0 (u16 +0xA8 is 0 in 20 of 20). What
-the nodes' objects of types 69, 70, 102 and 109 hold is not decoded.
+in 16 and 4 in 8), each item with the byte 0, and no item at +0xA0 (u16 +0xA8 is 0 in 20 of 20). Type
+70's motions are in Motions, below, the objects of types 69 and 102 in Motion matchers and pose sets, and those of type 109 in Type 109.
 
-#### Type 100 (zsp): a hash map and an array
+#### Type 109 (zrd; src/rig.rs)
 
-The place function 0x1412E82B0 calls the root constructor 0x1412E8310 (0x1412E8320 for a root that is not
-null): the base constructor, the object vtable 0x1461FD410, +0x18 fixed, the u32 +0x38 set to 0, and
-+0x20 fixed when it is not null. All 27,482 entries are in 11 archives of navmeshes.rpf, of 2,656 to
-649,440 bytes, none with a physical block. From 20:
+A rig is a small program. It takes named signals, like how far a joint has turned, and works out others. By their paths they shape
+the sleeves and collars of clothes, move a car's suspension and roll up a roller door. The 4 files (canonical@legacy, canonical@source, generated@source and pipelined@source in
+anim.rpf) hold 3,897 of them: 2,320 for vehicles, 1,410 for peds, 97 for weapons and 70 for props.
+
+The root is the first level of Types 78, 69, 109 and 67, 70, 102 above. A node's key is the joaat of the rig's path, like
+`anim/rig/canonical/...`. Its object is 0x30 bytes (0x140FB7680) with a pointer to the rig at +0x20.
+
+A rig is `RIG` and the byte 2, u32 its size, zeros up to +0x100 that the game fills in, and then from +0x100:
+
+| Offset | Meaning |
+|---|---|
+| 0x00 | `RIG0`, the bytes 00 0C 01 4C, u32 size, u32 0 |
+| 0x10 | u32 the number of chunks, then the u32 offset of each, from here |
+
+A chunk is u32 a hash, u32 its size with these 8 bytes, and its data. They follow each other without a gap. A rig has the first or
+the second hash of a pair below, always from the same side:
+
+| Chunk | Data |
+|---|---|
+| 74D00508 | u32 5, then 5 of { u32 hash, u16 offset, u16 size }: where each value lies in the next chunk |
+| 6257C371 | the values: 868FEE9A the joaat of the path, C9E2BFA4 the path, A0C37548 the joaat of the category (`vehicle`), ACBBB725 the lowest level of detail, C686F467 the highest |
+| 99613BEB or E636C3E9 | the program: u32 the number of words after this one, u32 the number of registers, then a word an instruction: the operand's offset in 24 bits and the op in 8. The last word is 0xFF000000. |
+| B688B77E or 2316833F | the inputs: u32 n, n of { u16 type, u16 register, u32 joaat of the name } |
+| 2D5FB8D6 or 7224F987 | the outputs, the same |
+| 10E0742F or B00F0959 | the operands, each filled up with zeros to less than 16 more bytes |
+| 89239217, B42E477D, 7E82B3FE | links: u32 n, n of { u32 type, u32 name, u32 type, u32 name }. The types are the joaats of `float`, `scalar`, `position` and `orientation`. |
+| 5E25D3BF, 588A9E59, 087F2B23 | only in 173 rigs. `convert` leaves them out. |
+
+An operand starts with the register the result goes to. Every number in it is a u16, a register or a count, but for the floats of ops 20 to 22:
+
+| Op | Operand |
+|---|---|
+| 20, 21, 22 | the result and 1, 3 or 4 floats |
+| 23, 24, 25, 4C | the result and one register |
+| 40, 41, 44 to 48, 4B, 50, 51, 53, 54, 57, 60, 61, 63 | the result and two registers |
+| 42, 43, 52, 55, 56, 62 | the result and three registers |
+| 68 | nine registers |
+| 70, 71 | 11 numbers and 9 more for each of the count at +18 |
+| 81, 82, 83 | 6 numbers and 3 more for each of the count at +8 |
+| 84 | 2 numbers and 154 more for each of the count at +0 |
+| 85 | 2 numbers and 2 more for each of the count at +2 |
+| 86 | 4 counts a, b, c, d, then 9 (a + b) + 11 c + 5 d numbers |
+| 80 | 122 or 312 bytes in its 3 uses. What sets its length is not known. |
+
+What each op does is not known: the code that runs them was not found. All 506,397 words of the programs read this way.
+
+#### Free space (type 100) (zsp; src/freespace.rs)
+
+Where there is free space over one 128 m square of the navmesh: air, water and the ground's surface, as an
+octree of which only the nodes that hold something are stored. All 27,482 entries of build 1.0.2.1 are in 11
+archives of navmeshes.rpf, of 2,656 to 649,440 bytes, none with a physical block, and all read. The place function
+0x1412E82B0 calls the root constructor 0x1412E8310 (0x1412E8320 for a root that is not null): the base
+constructor, the object vtable 0x1461FD410, +0x18 fixed, the u32 +0x38 set to 0, and +0x20 fixed when it is not
+null.
 
 | Offset | Type | Meaning |
 |---|---|---|
-| 0x10 | u32 | G, the map's groups: 8, 256, 512 or 1,024 |
-| 0x14 | u32 | N, the map's entries; the u32 at +0x50 is N again (20 of 20) |
-| 0x18 | pointer | the map, at V+0x60: G groups of 272 bytes, each 16 control bytes (0x80 empty, below 0x80 used) and 16 slots `{ u64 key, u64 value }`. The used control bytes are N (20 of 20); the values are 0 to N - 1, each once (20 of 20): an index into +0x20 |
-| 0x20 | pointer | N u32, from the end of the groups (20 of 20) to the page map (16 bytes aligned) |
-| 0x28, 0x2C, 0x30 | u32 | one value three times: 128, 256 or 1,024 |
-| 0x34 | u32 | not decoded (103,608 to 181,960) |
-| 0x40, 0x44 | float | multiples of 128 (20 of 20) |
-| 0x48 | float | 0, -128 or -512 |
+| 0x10 | u32 | G, the map's groups: a power of 2, 8 to 2,048 |
+| 0x14 | u32 | N, the nodes; the u32 at +0x50 is N again |
+| 0x18 | pointer | the map, at V+0x60: G groups of 272 bytes, each 16 control bytes and 16 slots `{ u64 key, u64 index }` |
+| 0x20 | pointer | N u32, the value of each node |
+| 0x28, 0x2C, 0x30 | u32 | the side of the cube the tree splits, in metres, three times: 128, 256, 512 or 1,024, and 4,096 in one entry |
+| 0x34 | u32 | the navmesh it belongs to: row * 512 + column. The entry's name is `navmesh[column][row]` |
+| 0x40 | 3 floats | the cube's lowest corner: column * 128 - 32768, row * 128 - 32768, and a multiple of 128 |
 
-The keys (from 1 up) and the u32 values of the array are not decoded.
+The map (0x143A720A0): a slot's hash is the 64-bit finalizer of MurmurHash3 over its key. Its control byte is the
+hash's low 7 bits, 0x80 for an empty slot. The group is `(hash >> 7) & (G - 1)`, or the next one that has room. The
+indices are 0 to N - 1, each once.
+
+A key (0x142579510) is 1 for the root and `parent * 8 + c` for a child. Bit 0 of c set is the half with the lower
+y, bit 1 the lower x and bit 2 the lower z. The finest node is 4 m. The cube can be larger than the square, but
+only nodes inside the square are stored. A child that is not stored has no free space, or no data.
+
+24,480 entries are the squares of the map. The other 3,002 are in spatial_swaps.rpf, named `<place>_navmesh[column][row]`:
+a square again, for when that place has changed (a race track set up, a building destroyed).
+
+A value is 0xFF00 for a node split in eight, else a leaf:
+
+| Bits | Meaning |
+|---|---|
+| 0 | 1, a leaf (0x143A72192) |
+| 1, 8 | 1 the ground's surface, 8 water, both the ground under water, none air (0x142579DDC, 0x14257A2F3) |
+| 9-10 | in water, a class of depth, 3 the deepest. The limits between them are not known |
+| 11-14 | a height in sixteenths of the node, up from its floor: the ground, or in water its top, 0 for none (0x143A721A6, 0x1425794A0) |
+| 17-18 | in air and water, how far solid things are at least: 0, 4, 8 or 16 m (0x143A71C3A, 0x143A708C2) |
+
+The others are 0. The entries hold 53,835,068 nodes: 10,408,449 split, 18,731,172 of air, 9,771,338 of ground, 6,995,707
+of ground under water, and 7,928,402 of water, 2,745,825 of them with a top.
+
+Checked against the navmeshes (`.znv`) of the same squares, a sample of them: 420,341 of 434,042 points of the
+ground lie in a leaf of ground. What the game uses the tree for is not known, and none of it was tried in the game.
 
 #### Type 110 (zsmam): five hash maps
 
@@ -1239,7 +1425,82 @@ and 32 a slot), which calls 0x140F30D20, 0x140F30BF0 and 0x140F30B10 on the slot
 +0x18; 0x140B597D0 walks slots of 24 bytes
 (0x140B59849) and fixes a pointer at +0x10 of each used slot. In the 5 entries (all; in five archives)
 the used control bytes are the entries of every map there, with those slot sizes; the map +0x10 has 2
-to 512 groups, and one entry has three of the other four. What the slots hold is not decoded.
+to 512 groups, and one entry has three of the other four.
+
+A slot of the map +0x10 is a u64 name64 of a model and three pointers. The third one leads to a u32 and then a list of name64s: the
+low 3 bits of the u32 say how many of cloth (type 88 with the layout 2), and the rest of it, shifted down by 3, how many of
+hair, shapes and rigs come after them. The 5 entries (src/cloth.rs) hold 9,523 models and 27,516 names of entries of type 88. 9,017 of the
+models are the name of a drawable, a drawable dictionary or a fragment, and 22 of the names have no entry. They name 25,150 of the
+40,019 entries. 14,279 more are the lower levels of hair that `characters_secondary_motion_generated.zmt` lists. No list was found for 590.
+Not decoded: what the first two pointers lead to, and the slots of the other four maps. Only the entry of the characters uses them.
+
+#### Moving cloth and hair (type 88) (zsm; src/cloth.rs)
+
+What moves on a model by itself. All 40,019 files of build 1.0.2.1 read, and every byte that is not zero lies in a part whose place and
+size the reader knows. That does not mean every field has a known meaning. The layout is from the game's constructors and from the files.
+Nothing here was tried in the game. A file goes with a model by the lists of type 110 above, not by its own name.
+
+The byte +0x1A says which of five kinds it is, and u32 +0x1C is a tag that is not known. 40,017 of them share these parts:
+
+- An array is u32 room, u32 count and a pointer. It takes room times the size of an element.
+- A map is u32 groups, u32 count and a pointer to groups: 16 control bytes, where 0x80 and up is an empty slot, then 16 slots. A slot is
+  a u32 key and a u32, or a u32 key, u32 0 and an array of u16.
+- An array of points is a pointer to 16 bytes for each, u16 room, u16 count and u32 0.
+- Z is up. The places are in the space of the model for a ped and for the map (27 of 28 that I compared). For a vehicle they are not.
+
+**Kind 2, cloth** (13,095 files). The root has 0x7A0 bytes: a mesh at +0x28, a coarser one at +0x2C8, 32 bytes for each vertex that tie one mesh to the
+other at +0x568 and +0x578 (three weights and three vertices), and ropes at +0x588. A mesh has 0x2A0 bytes:
+
+| Offset | Meaning |
+|---|---|
+| +0x00 | array of points: x, y, z and 1 / mass. 0 is a point that is held |
+| +0x10 | an array laid out the same, of links of 16 bytes: u16 and u16 two points, f32 the length at rest, 8 bytes not known. In batches of 8 with no point twice, filled up with 0, 0, 1.0 |
+| +0x130 | 22 bytes a vertex: steps to the nearest held point, which one it is, and neighbours |
+| +0x180, +0x1B8, +0x1F0 | bones of each vertex: 8 u32 hashes and 8 weights that add up to 255 |
+| +0x228 | named values, 0x18 bytes each: u32 name, u32 0, an array with a byte for each vertex. `E4DF46D5` is 0 at the held points in 97% of the meshes that have it, so it may be how far a point can move, a guess |
+| +0x238 | faces, four u16. A triangle has one corner twice |
+| +0x258 | nine rows of f32: x, y, z, a rotation, 1 / mass and the area of each vertex |
+| +0x268 | map of a name to a list of vertices |
+| +0x290 | four u16: how many links are edges, diagonals and bends, and one not known |
+
+Ropes are in 1,302 files, 1,555 of them. They have an array of points and links like a mesh, the next and previous point at the root's +0x6C8 and +0x6D8, and at
++0x720 the points that are tied to a vertex of the cloth.
+
+**Kind 3, hair and fur** (20,046 files). The root has 0x140 bytes and the rest is in the physical block. The root has the bounds of the strands' roots at
++0x30 and +0x40, up to three textures by name64 at +0x78, +0x80 and +0x88, the hashes of the bones at +0x98 and the parts at
++0xA8, 12 bytes each: u16 triangles, u16 strands, u24, u8 number, u32. The physical block starts with 0xC0 bytes. u16 +0x58 is how many strands (N), u16
++0x5A how many triangles (G) and u32 +0x5C how many points a strand has (P). The rest are offsets from its start, 0 for none:
+
+| Offset at | Size | Meaning |
+|---|---|---|
+| +0x44 | N x P x 8 | the points, strand after strand from the root: half x, y, z and one not known |
+| +0x40 | G x 6 | triangles of three strands. The game fills in the hair between them, a guess |
+| +0x04 | N x 4 | a triangle that has the strand |
+| +0x08 | N x 4 | half u, v |
+| +0x10, +0x14 | N x 8 | 8 numbers of bones and 8 weights that add up to about 255 |
+| +0x18, +0x1C | N x 12, N x 8 | two triangles of the head that the root sits on, and the weights in them |
+| +0x30 | N x 2 | half: the length of the strand |
+| +0x38 | N x P x 2 | half: the length of the strand, then of each piece |
+| +0xAC | K x 12 | the last K strands follow three others: u16 strand and half weight. With 0x400 in u32 +0x50 it is the last K points: u24 point and u8 weight |
+
+The vertices at +0x18 are not those of the head's drawable. They look like the numbers it had before its vertices were split for the
+texture. A mesh solved from half of the female files puts the roots of the others within 1.4 mm (median). For the male ones that failed, 12.6 mm.
+Bytes for each strand at +0x00, +0x0C, +0x24, +0x28, +0xB0, +0xB8 and +0xBC, for each point at +0x34 and +0x3C, and for each triangle at +0x48 and +0x4C
+are not known.
+
+**Kind 5, the shapes that cloth bumps into** (6,396 files, 21,206 shapes). An array of shapes at +0x28 and a map of a name to the numbers of shapes at
++0x38. A shape has 0x90 bytes: the centre, a rotation at +0x10, up to four bones with a weight at +0x28, three sizes at +0x50, flags and kind at
++0x5C (the low 5 bits), the half box at +0x60 and +0x70, and the kind that the game uses at +0x80. 18,302 are boxes, 90 spheres, 681 capsules along Y and 1,115
+capsules with two radii. For the other kinds the box is right and the shape is a guess or not known.
+
+**Kind 1, small rigs** (480 files, 3,484 bodies): tails, ears, mudguards and cables. The bodies are an array of points at the root's +0x28,
+and +0x158 has 64 bytes for each with the hash of its bone at +0x24. Joints are at +0x178, 0x70 bytes: the least and the most
+angle in radians at +0x00 and +0x10, the two bodies at +0x5C. The other ten tables are placed and not worked out.
+
+**Kind 4, one solid box** (2 files, `gun_box` and `gun_box_l`): at +0x28 a record of 64 bytes with the centre, the rotation and 1 / mass, and at +0x38 its half
+sizes. These two files are the other way round: u16 count, then u16 room.
+
+Not known in any kind: which numbers say how stiff or how damped it is.
 
 #### Types 101, 103 and 114 (ztsl, zfid, zcgc): a buffer
 
@@ -1264,15 +1525,149 @@ the physical block, +0x28 a pointer. 0x144EC5390 reads it so (+0x08 and +0x0C at
   block, +0x10 null and +0x18 pointing at V+0x30, where the u64 +0x28 of the root counts bytes that end
   before the page map (490 of the 518 have a physical block).
 
-What the elements are is not decoded.
+What the elements of type 114 are is in Types 95 and 114 below, and types 101 and 103 have parts of their own.
+
+#### Face shapes (type 103) (zfid; src/faceshape.rs)
+
+The shape of a face: an offset for each vertex of the head model that all faces share. All 6,762 entries of build
+1.0.2.1 read. The buffer is the one above, with u32 +0x08 = 8 + 2 * vertices elements of 4 bytes. Its data:
+
+| Offset | Type | Meaning |
+|---|---|---|
+| 0x00 | u32 | 1 in all: packed as below. The shader takes 0 for three floats an offset, which no file has |
+| 0x04 | 3 floats | the lowest offset on each axis |
+| 0x10 | 3 floats | the size of a step on each axis |
+| 0x1C | u32 | 0 in all |
+| 0x20 | u64 each | an offset: the first axis in bits 8 to 31, the second in bits 32 to 47 above bits 0 to 7, the third in bits 48 to 63 |
+
+An offset is the lowest one plus the number times the step, in metres by its size: the largest of all is 0.181. The
+axes are x, y and z of the model: the shader adds them to the position in that order. A name that ends in `_lod`, `_lod2` or
+`_lod3` is a lower level of detail:
+
+| Vertices | Entries |
+|---|---|
+| 8,983 | 1,597 |
+| 8,988 | 283 |
+| 7,934 | 1 |
+| 2,958 (`_lod`) | 1,627 |
+| 1,680 (`_lod2`) | 1,627 |
+| 599 (`_lod3`) | 1,627 |
+
+The offsets are not in the order of a head's vertices. The game hands the buffer to the shader of the faces' blend
+shapes (0x144E3E410), and that shader takes the row from vertex stream 20 of the head it moves. There the stream has 16
+bytes a vertex (format 0x03), eight u16:
+
+| Offset | Meaning |
+|---|---|
+| +0x00, +0x04, +0x08, +0x0C | the bone numbers |
+| +0x02 | the point of the head's graph that moves the vertex, from 1, or 0xFFFF for none ("The graph of a head" below) |
+| +0x06 | the vertex's place from 1, one for all vertices at the same spot (6,686 places, 1,707 on `_lod`); 0xFFFF on the two lowest levels. Face normals (type 101) counts in it |
+| +0x0A | the row of the `.zfid`, from 1 |
+| +0x0E | 0xB600 |
+
+201 of the most detailed heads (`+hi`) have such a stream, and in each of them the rows are 1 to the number of vertices, once each. The
+other heads have 4 bytes in stream 20 and no row. Their order follows from the texture coordinates, which are the same in
+all heads: vertices with the same streams 28, 29 and 30 have the same offset (7,154 different ones among 8,983 vertices), so
+a head without rows takes them from a head that has them.
+
+A head's position less its offset is a base face. Eight base faces serve all heads: grown men, grown women, old men, old
+women, big men, big women, children and infants. With the order above, every head compared gives one of the eight, within
+0.00002 m at each vertex: 1,577 of 1,577 with 8,983 vertices, 50 of 50 with 8,988, and 1,627 of 1,627 at each of the three
+lower levels. Not compared: three heads whose model has another number of vertices than the rest (7,223 and 8,487), and the
+faces without a head of the same name, about 250, most of them in `facial_identity.rpf`.
+
+So a head with a changed shape no longer fits its `.zfid`: the offset of a vertex has to change by as much as the vertex
+moved. Not tested in the game.
+
+#### Face normals (type 101) (ztsl; src/faceshape.rs)
+
+How the game makes the normals of a face again after it moved the vertices. All five entries of build 1.0.2.1 read. The
+data of the buffer above is a row of 8 bytes for each place of the face, four u16 a, b, c and d. They are places too,
+counted from 0 (u16 +0x06 of stream 20 above, less 1). The normal at the row's own place is the direction of
+(b - a) x (d - c). Four entries have 6,686 rows, for the most detailed face, and `a_rig_1_lod1` has 1,707.
+
+The normals made this way match the ones stored in the two player heads: the median cosine is 0.993 to 0.998, and it is over 0.9 at 90 to 95%
+of the places. At about 1% the two point away from each other; why is not known.
 
 #### Types 95 and 114 (zcg, zcgc)
 
-Each of the 518 entries of either type shares its name hash with an entry of the other type in its
-archive. Type 95's place function 0x141FCA920 places the root itself: the base constructor, the object
-vtable 0x14633CB40, +0x18 fixed, 16 bytes at +0x20 cleared. In the 20 read the u32s +0x10 and +0x14 hold
-one length, +0x18 points at V+0x60 and that many bytes from there end before the page map (20 of 20); the
-u64 at +0x50 is 0x70007 in 19. The bytes are not decoded. Type 114: above.
+A `.zcg` is a compute graph: a flat list of matrix commands. The `.zcgc` of the same name holds the numbers they use. Each
+of the 518 entries of either type shares its name hash with an entry of the other type in its archive. For people the graphs
+turn face animation into how far each point of the head moves. For animals they move joints that follow other joints.
+
+| graphs | files | in | out |
+|---|---|---|---|
+| `a_rig_N`, `a_rig_N_lod1` | 35 | the controls of a face | the 128 strongest expressions, each a u32: weight 0 to 255 << 16, plus its number |
+| `a_rig_N_expressions` | 30 | the same | the weight of every expression |
+| all of facial_compute_graphs.rpf | 421 | the weights of the expressions, 0 to 1 | x, y and z of each point, in metres |
+| four with no known name | 4 | the controls | as many values as the graph of a head gives |
+| `crm_*` | 16 | joints and tracks of an animal | joints and tracks |
+| `face_styles_*` | 12 | tracks and parameters | tracks and parameters |
+
+Type 95's place function 0x141FCA920 places the root itself: the base constructor, the object vtable 0x14633CB40, +0x18
+fixed, 16 bytes at +0x20 cleared.
+
+| offset | in a `.zcg` (518 of 518) |
+|---|---|
+| +0x10, +0x14 | u32 bytes of the commands, twice |
+| +0x18 | pointer to them, always V+0x60 |
+| +0x20 | 16 bytes of 0 |
+| +0x30 | u32 bytes the graph keeps from one frame to the next. 0, but for face_styles_damage and face_styles_personality |
+| +0x34 | u32 bytes of scratch memory |
+| +0x38, +0x3C | u32 bytes of input, and that rounded up to 16 |
+| +0x40, +0x44 | u32 bytes of output, and that rounded up to 16 (11 have 16 or more on top; why is not known) |
+| +0x48 | u64 hash, the same as in the `.zcgc`. What it is a hash of is not known |
+| +0x50, +0x52 | u16 type of the input and the output: 7 half float, 8 u32 (the output of the 35 `a_rig_N`) |
+
+| offset | in a `.zcgc` (518 of 518) |
+|---|---|
+| +0x10 | pointer to the buffer object (above), whose constants start the physical block, in 490; else 0 |
+| +0x18 | pointer to the constants in the virtual block, in the other 28; else 0 |
+| +0x20 | u64 hash, the same as in the `.zcg` |
+| +0x28 | u32 bytes of the constants |
+
+The constants have no table. Only the commands say what lies where. Most are matrices of half floats, and the rest are lists of
+u32 and formula programs.
+
+A command is u8 operation, u8 batch, u16 0 and then u32 words, w1 the first. The batch never goes down, and commands of one
+batch do not wait for each other. The list ends with `00 FF 00 00`. A place is a u32: the low 3 bits pick the buffer (0 and 1 input, 2
+constants, 3 scratch, 4 kept, 5 output) and the rest is a byte offset in it. w1 is always where the result goes. The files use
+these operations, and the game knows more. The names are vicerpf's:
+
+| number | name | bytes | words |
+|---|---|---|---|
+| 0x01 | zero | 0x10 | w3 count |
+| 0x06, 0x08, 0x0A, 0x39 | sigmoid, relu, silu, copy | 0x10 | w2 from, w3 count |
+| 0x0B | clamp | 0x18 | w2 from, w3 count, w4 low and w5 high (f32) |
+| 0x0C | to_bytes | 0x18 | as clamp; what lies between low and high becomes a u8 |
+| 0x0E | largest | 0x18 | w2 from (u8), w3 0x200 bytes to count in, w4 the count and, in the high 16 bits, how many to keep, w5 the smallest value taken |
+| 0x11, 0x12, 0x13, 0x5D, 0x5F | add, subtract, multiply, add, multiply | 0x14 | w2 a, w3 b, w4 count |
+| 0x19 to 0x1C | add, subtract, multiply, divide with one side repeated | 0x3C | w2 a, w3 b, w4 to w7 strides of a, w8 to w11 strides of b, five u16 sizes at +0x30, u8 +0x3A: 1 a has one value a row, 2 b has |
+| 0x20 | sum | 0x1C | w2 from, w3 how many are summed, w4 outer count, w5 its stride, w6 inner count |
+| 0x2E | matrix | 0x60 | w2 x [rows, inner], w3 matrix [inner, columns], w4 rows, w5 inner, w6 columns |
+| 0x2F | matrix_turned | 0x9C | the same, with the matrix stored as [columns, inner] |
+| 0x30 | matrix_plus | 0x64 | w2 what is added, w3 x, w4 matrix, w5 rows, w6 inner, w7 columns |
+| 0x35 | join | 0x18 + 4 * (2 * m + rank) | w2 m (low 8 bits), w3 rank (low 4 bits) and axis, then from w6 m places, the sizes of the result, and the m sizes along the axis |
+| 0x36 | cut | 0xA0 | w2 from, w24 rank, w25 sizes, w30 sizes of the cut, w35 where it starts |
+| 0x3C | gather | 0x64 | w2 from, w3 list of u32, w4 rank, w5 sizes, w10 and w11 the same of the list, w16 and w17 of the result, w22 axis |
+| 0x3D | scatter | 0x50 | w2 base, w3 list of u32, w4 values, w5 rank, w6 sizes, w11 and w12 the same of the values, w17 axis, w18 count, w19 total |
+| 0x43, 0x44 | place, place_add | 0x18 | w2 from, w3 first value of the result, w4 first value taken, w5 count; 0x44 adds |
+| 0x45, 0x46 | weighted_sum, weighted_sum_add | 0x10 + 4 * m | w2 m (low 8 bits), w3 count, m places, the last one the weights; 0x46 takes its first with weight 1 |
+| 0x4E | formula | 0x18 | w2 inputs, w3 numbers, w4 program, w5 memory |
+| 0x5A | range_sum | 0x2C | w3 x, w4 its start, w5 low, w6 its start, w7 high, w8 its start, w9 lengths, w10 count: each result is the sum of the x that lie between a low and a high |
+| 0x5B, 0x5C | segment_gather, segment_product | 0x24 | w2 value of the result, w3 from, w5 index, w6 start, w7 length, w8 count |
+
+**The graph of a head.** All 421 use nine of these: zero, clamp, matrix, matrix_turned, join, cut, gather, place and place_add. After the clamp to
+0 to 1 they are all sums, so the result is one fixed shape for each expression, times its weight. With nothing put in
+nothing moves (421 of 421). 205 graphs move 5,154 points, 204 (`_lod1`) 1,287, 11 4,675 and one 6,266. src/graph.rs works them out.
+The commands work on 16 bytes at a time: a graph with 407 inputs clamps 408, so each buffer goes on to the next whole 16 bytes.
+
+A head finds its graph through its setup, the `.zfc` of the same name in face_engine.rpf (type 93, a PSIN). Field 0xA280E9BD
+is the joaat of the graph's name: the first one is for the most detailed level (`+hi`), the second, under 0x7329392D, for the
+next one. All 421 of these in the 211 setups name a graph the game has. A vertex takes the point its stream 20 gives at +0x02,
+less one. The offset is in metres in the head's own axes. 201 heads have a setup and such numbers, one of
+them (`u_m_m_clint_head_mr1_cau_000_m_full`) only for `+hi`. On all 401 levels every number is a point of the graph. The lowest level (`+lo`) has none. Clothes and badges can have 16 bytes in stream 20
+too, but they have no setup and there the numbers mean something else. `convert --face` writes the shapes as shape keys (src/face.rs).
 
 #### Types 77 and 86 (zjd, zfd): dictionaries
 
@@ -1281,7 +1676,60 @@ The root constructors 0x141C84AC0 (type 77, from the place function 0x145966D60 
 0x1461D0380, fix +0x20, pass +0x30 to 0x145CA7AC0 and each of the u16 +0x38 pointers there to 0x14546A680
 (77) or 0x14157D2A0 (86): the shape of a texture dictionary (Type 16 above). In all 3 and all 11
 (anim.rpf): the u64 +0x18 is 1, +0x20 points at u16 +0x28 hashes in ascending order, as many as the
-pointers, and every pointer leads into the virtual block. What the elements hold is not decoded.
+pointers, and every pointer leads into the virtual block.
+
+**Type 77, joint limits.** A set says how far joints of a ped may turn and swing. The 3 files hold 14 sets (`default`,
+`defaultanklehighheel` and so on for people, `dog` and `horse`) with 180 limits. A name hash is the joaat of the set's name (14 of 14).
+
+| offset | in a set (0x70 bytes) |
+|---|---|
+| +0x10 | u32 1 |
+| +0x18 | swing and twist limits: u32 room, u32 count, pointer |
+| +0x28, +0x38, +0x48 | the same for angle, translation and scale limits. Empty in every file |
+| +0x58 | the name: 16 bytes as in type 86 below |
+| +0x68 | u32 checksum of the limits. Two sets with the same limits have the same one. How it is worked out is not known, so vicerpf does not write these files |
+
+| offset | in a limit (0x90 bytes) |
+|---|---|
+| +0x00 | quaternion the limit is measured from. No turn (0, 0, 0, 1) in all 180 |
+| +0x10, +0x14 | f32 least and most twist, in radians |
+| +0x18 | room for 8 points of 3 f32: least twist, most twist, most swing. The ones not in use are 0 |
+| +0x78 | u32 points in use: 1 in 92, 4 in 76, 8 in 8 and none in 4. Which direction each is for is not known |
+| +0x7C | u8 mode, 4 in 176 and 0 in 4. Not known |
+| +0x7D | u8 axis of the twist: 0 x, 1 y, 2 z |
+| +0x7E | bool, 0 in all |
+| +0x80 | u32 bone |
+
+**Type 86, frame filters.** A filter says how much each bone counts when the game blends one animation into
+another. The 11 files hold 311 filters with 16,443 entries. A name hash is the joaat of the filter's name, without the
+`pack:/` before it and the `.iff` after it (311 of 311).
+
+| offset | in a filter (0x40 bytes) |
+|---|---|
+| +0x08 | u32 1 |
+| +0x0C | u32 signature |
+| +0x10 | u32 14, the type |
+| +0x18 | the name, `pack:/<name>.iff`: a pointer, u16 length, u16 length + 1 |
+| +0x28 | pointer to the entries, 0 if there are none; u16 count at +0x30, repeated at +0x32 |
+
+| offset | in an entry (0x30 bytes) |
+|---|---|
+| +0x00 | u32 bone (joaat of the lowercase name), 0xFFFFFFFF for any |
+| +0x04 | f32 weight |
+| +0x08 | a text: the bones by name, with `*` at its end for any end |
+| +0x18 | a text of the same form: which of the bones below count. Empty in every file |
+| +0x28 | u32 kind of track (Clips, below), 0 for any |
+| +0x2C | flags: 1 the bones are picked by the text at +0x08, 2 the bones below them count too, 4 they themselves do not (in no file) |
+
+A text is 16 bytes: a pointer and u16 length, or up to 15 letters in place with 0x80 + the length in the last byte. An
+empty one is all zero. Only two entries have one, both `SKEL_*` in one filter of player.zfd.
+
+What no entry takes has weight 0. If every entry has a bone, a kind and no flags, the game searches by halves, so the entries
+are in order of kind and then bone (256 of 256 such filters). In the other 55 the first entry that fits wins, and
+they are in an order of their own. The weights are from 0 to 1, but for 4, 6 and 1000.
+
+The signature is a CRC32 (the zlib one) over all entries in file order, each as its two texts, the weight, the bone, the flags
+byte and the kind. This gives the stored number for all 311.
 
 #### Type 99 (zcps)
 
@@ -1290,7 +1738,27 @@ The place function 0x141855600 places the root itself: the base constructor, the
 its pointers +0x08, +0x18, +0x28 and every 16 bytes from +0x48 to +0xC8. In the 20 read (all 98 are in
 one archive of packs.rpf) the u32s +0x10 and +0x14 hold one value (20 of 20), each of the 24 pointers is
 null or points into the virtual block (480 of 480), and the first record's +0x08, +0x18 and +0x28 are
-set in all 20. What the arrays hold is not decoded.
+set in all 20.
+
+A scheme says which track, joint or parameter goes into which value of a compute graph (Types 95 and 114 above). +0x10 is the joaat
+of its own name. The record at +0x18 is for the graph's inputs and the one at +0xE8 for its outputs, which is empty in 71 files.
+An array is u32 count, the same count again and a pointer:
+
+| offset | in a record |
+|---|---|
+| +0x00 | tracks: u32 joaat of the name, u32 kind |
+| +0x10 | u16 the graph's values for them, all in one list |
+| +0x20 | u8 how many of those a track has, 1 to 3 |
+| +0x30 | four u32: 0, then how many tracks have 1, 2 and 3 values |
+| +0x40 | joints: u32 joaat of the name, u32 kind, the joaat of `bonerotation`, `bonetranslation` or `bonescale` |
+| +0x50 | u16 the graph's values for them |
+| +0x60 | u16 where a joint's values start in that list |
+| +0x70 | u8 axes of a joint: 1 x, 2 y, 4 z. With 0x80 the value is added to the pose the ped stands in |
+| +0x80 | parameters: u32 joaat of the name, u32 kind |
+| +0x90, +0xA0 | u16 the graph's value for each, and u8 its type, 5 (one float) in all |
+| +0xB0, +0xC0 | u16 the graph's value and u8 which special value goes in it: 0 is the time of a frame |
+
+Every value of the graph is there once (98 of 98). The names of the controls and of the expressions are not known.
 
 #### Type 72 (zpt)
 
@@ -1453,13 +1921,36 @@ textures, buffers and constant buffer variables are not in the file; `convert` n
 executable's strings hash to (454 of 18,991 texture and buffer records in final) and writes the rest
 as 0x and the hash.
 
-#### Type 96 (zasd)
+#### Type 96 (zasd; src/zasd.rs)
 
 One file, 2,702,384 bytes, in script.rpf. The place function 0x145AD02B0 builds the object in place at
 the file's start (0x145AD0330: 0x145AD0360 writes the object vtable 0x14655E520), then 0x141D2D910: when
 the u32 +0x10 is 0 (else `int3`, 0x141D2D9B0) it adds the object's address to each of u32 +0x14 u64
 values from +0x28, so that offsets become pointers. In the file +0x10 is 0 and +0x14 is 30,683, and the
-offsets ascend from 0x3BF00, where their table ends, to 0x293C00. What they point at is not decoded.
+offsets ascend from 0x3BF00, where their table ends, to 0x293C00.
+
+The file holds saved script objects. Each offset is an element, and the elements follow each other to the end of the file,
+each filled up with zeros to 16 bytes:
+
+| Offset | Meaning |
+|---|---|
+| 0x00 | u32 the joaat of its name for a root, 0 for the rest |
+| 0x04 | u16 0 |
+| 0x06 | u16 0 to 8 or 0xFFFF on roots, 0 on the rest. Not known. |
+| 0x08 | u32 the hash of its type, or 0x14 for an array |
+| 0x0C | u32 0 |
+| 0x10 | an object: its fields |
+| 0x10 | an array: u32 count, u32 the same count, u32 the bytes of an item, u32 0x10000 when the items are references, u64 0, u32 the type of an item, u32 0, then the items |
+
+A reference is a u32, the offset of an element plus 8, and the u32 0x71717171. It lies on 8 bytes. The file has 30,200 of them,
+each to another element, and none to one of the 483 roots. So each root is a tree of its own.
+
+375 roots have the type 0xC48AB516 and are the vehicles' sets. 294 of their names are known, like `sedna` and `airbus`. The first field
+is the name of a parent set. Below it are the drivers, like how far a door is open, and the joints each one moves, with keys of
+type 0xB066759F: f32 the driver's value from 0 to 1, then 4 floats.
+
+The file has no names or types for the fields. `convert` writes a field as a number when all its values in the file fit one.
+Not known: the u16 at +6 and what the other 22 types of root are for.
 
 #### Types 64, 104 and 105 (mrf, zmsk, zhdat): files the store reads from memory
 
@@ -1476,13 +1967,13 @@ entries at +0xC8 too (Type 14 above).
 - Type 64 (all 443: 324 in anim.rpf, 119 in story000.rpf; 114 to 71,099 bytes): 0x1414E8550 reads eight
   u32 (0x142111C10) and wants `MoVE`, 19, and 0 at +0x08 and at +0x10 (0x1414E859C to 0x1414E85C3); it
   keeps +0x14 and allocates +0x18 + +0x1C - 12 bytes, then reads counts and arrays of u32 from +0x20. The
-  20 read have the four values. Beyond the header it is not decoded.
+  20 read have the four values. What is in it: Animation network (type 64), below.
 - Type 104 (all 1,476 in one archive of levels.rpf; 32 to 32,766 bytes): 0x1414E8340 reads 8 bytes; the
   byte +0x02 is the number of parts (1 to 4), and bit 0 of the byte +0x00 picks the part reader
   (0x1414E8470, else 0x142985B40). 0x1414E8470 reads 24 bytes, then (u16 +0x0A - u16 +0x08) records of
   16 bytes and u32 +0x14 u16 values. The 20 read begin `01 00 01 02 80 00 80 00` (one part, read by
   0x1414E8470) and their parts end where the file ends (20 of 20); 15 have an empty part (32 bytes in
-  all). What the records and the values hold is not decoded.
+  all). What they hold: Surface mask (type 104), below.
 - Type 105 (all 1,476 in one archive of levels.rpf, 8,748 bytes each): 0x1414E81A0 reads a header of
   0x2C bytes, then u32 +0x28 bytes: u16 +0x0C and +0x0E a grid's width and height, the floats +0x10 to
   +0x18 a box's minimum and +0x1C to +0x24 its maximum, from which it computes a cell's size; when bit 0
@@ -1491,14 +1982,154 @@ entries at +0xC8 too (Type 14 above).
   cell) from -302 to 404 in height, +0x28 = 8,704 = 64 x 8 + 2 x 4,096, bit 0 set; +0x04 to +0x0B hold
   a byte 1 and characters. The records and the two halves: World data on a tile, Height map, below.
 
+#### Animation network (type 64) (mrf; src/movenet.rs)
+
+Which clips a ped plays, how they blend and what makes it go from one to the next. All 443 files of build 1.0.2.1 (18,995
+nodes) go to JSON and back to the same bytes. The layout is from the game's readers (the file 0x1414E8550, the nodes 0x140D01E60 with
+a table by type at 0x149E470F8) and from the files. What a part is for is from the files alone where it says so,
+and no edited one was tried in the game. The exact order of every record is in src/movenet.rs. All of it is little endian with no padding.
+
+- File: `MoVE`, u32 19, three u32 0, u32 name (joaat of the file's name without extension, in all 391 whose name is
+  known), u32 A, u32 0. A count and that many request hashes, a count and that many flag hashes, one u32 not known.
+  A count and {u32 hash, u8 kind} for each dictionary it uses (0 clip dictionary, 1 clip set, 2 filter dictionary, 3 and 4
+  the first two again for a node 0C, 7 not known). u8, u8, u32, u32 (0 in 435 files). The nodes, A - 12 - 4 x (requests +
+  flags) bytes, to the end of the file.
+- Node: u16 type, u16 id, u32 name hash, then what its type has. A link to another node is an i32 counted from the link itself.
+  Each one ends at the start of a node, no node has two that lead to it, and the first node is the root.
+- An optional field has two bits in the node's flags: 0 not there, 1 its value, 2 one u32, the hash of the parameter that
+  gives the value while the game runs. 3 is in no file.
+- 01 (817) is a state machine: a link to its first state, its states {u32 name hash, link}, its transitions and its edges, which seem to
+  pick the state it begins in. 03 (777) is the same for motion, with links to nodes that feed it and no transitions.
+  16 (4,716) is a state: a link to its top node, its own transitions, and a wiring record for each node in it that takes
+  parameters, gives them or raises events. It also has a count of its nodes: the ones its top node leads to, without the states of
+  a machine among them. A 02 is not counted and its id is 0. The others have the ids 0, 1, 2 and so on in the order of the file, and the
+  wiring names a node by that id. That holds in all 4,716. A state's own id is its place in its machine's list, in all 4,655 that are in one. The offset to the transitions of a 01 that has none is right in 271 files' nodes
+  and 0 in 435, with no rule found.
+- Transition, 0x4C bytes and its conditions: flags (bits 6 to 9 the number of conditions), name at +0x0C, its size at +0x10,
+  the length of the blend at +0x1C (0.25 in 1,900 of 3,966, so it looks like seconds), a parameter for that at +0x20, a filter at +0x24, a link to
+  the state it goes to at +0x48. Edge: u16 size, u8 number of conditions, u8, link, conditions.
+- Condition: u16 type, u16, then 1 to 4 words. 2 a request (all 1,238 are in the file's list), 3 a flag (all 2,355 are), 4
+  an event, 5 to 8 a parameter against a number (which is less and which is more is not known), 0 and 1 a parameter and a range,
+  12 a parameter that is on or off, 14 a parameter that is a name.
+- 0B (4,335) plays a clip: where it comes from (1 a clip dictionary, 2 a clip set, 0 the default), the hashes of the
+  dictionary and the clip, its phase, its rate and five fields not known. 0C (221) plays a set of clips.
+- 04 (870) blends two nodes and 0A (620) many, with a weight and a filter. 05 (235) seems to add one to the other. 06 (924) filters,
+  13 (402) merges two, 02 (2,186) is an input, 10 (404) names another node of the file, 19 (86) and 1B (46) run another network.
+- 09 (562) and 1C (216) are nodes of a class, 27 and 42 of them. A class has a list of parameter types in the
+  executable, which says how many words each one takes: the tables in src/movenet.rs.
+
+#### Particle effects (type 72) (zpt; src/particles.rs)
+
+Smoke, sparks, splashes and the rest. All 226 files of build 1.0.2.1 read, and every byte that is not zero belongs to an object the
+reader knows. They hold 3,487 effects with 13,747 events, 11,314 emitters and 10,521 particles. The layout is from
+the game's constructors and from the files. No edited one was tried in the game. What a curve is for is a guess from
+its values wherever it says so. An array is a pointer, u16 count, u16 room and u32 0. A text is a pointer to a string that ends with 0.
+
+- Root, 0x70 bytes (0x141038A00): name at +0x10, a table at +0x20 that is the same in all files (the order of the baked
+  curves, below), dictionaries of effects at +0x28, emitters at +0x30 and particles at +0x38, and two hash maps at +0x40 and +0x58,
+  whose hashes are not known. A dictionary is 0x40 bytes: at +0x20 the sorted joaat of each name, at +0x30 the pointers in that order.
+- Effect, 0x240 bytes (0x141038F90): name +0x20, events +0x38, evolutions +0x48, loops +0x50 (-1 for ever), five curves
+  from +0xC0, 0x40 bytes apart. +0x78 and +0x7C look like the least and the most seconds it lasts, a guess.
+- Event, 0x88 bytes (0x140986450): one emitter and one particle that work together. Start and end at +0x10 and +0x14, as a
+  part of the effect's time, the names at +0x40 and +0x48, the two objects at +0x50 and +0x58, evolutions at +0x30. +0x60 has data for evolutions and
+  a texture, `evoTexture`, at its +0x80 (below).
+- Emitter, 0x300 bytes (0x141039370): name +0x20, up to three domains at +0x30, ten curves from +0x48. Guesses from their
+  values: 0x61C50318 how many a second, 0xE00E5025 how many for a distance, 0x9FC4652B seconds each one lives, 0xC9FE6ABB
+  speed, 0x4AF0FFA1 size in percent.
+- Domain, 0x1B0 bytes (0x1409CD4E0): a shape that particles start in or go to, with six curves from +0x08, u32 slot at
+  +0x188 and u32 kind 0 to 4 at +0x18C. Kind 4 is a mesh and has 0x18 bytes more, with the mesh's name at +0x1B0.
+- Curve, 0x40 bytes (0x140AEB560): keys at +0x08, u32 id at +0x28, u32 at +0x2C, flags at +0x30. Key, 0x20 bytes: f32 time from 0 to 1, f32 1 / (time
+  since the key before), u64 0, four f32. The game has no string for any id, so they stay hashes.
+- Evolutions, 0x38 bytes (0x1405DED00): names that the game's code gives a number for, such as a speed, and for each one curves that
+  take part in the curve with the same id. How the two are put together is not known.
+- Particle, 0x430 bytes (0x141039740): name +0x178, a bit for each of its behaviours at +0x180 and the behaviours in that
+  order at +0x188, three places for an effect that it starts at +0x18, +0x88 and +0xF8 (406 are used), its shader at +0x1E0,
+  its models at +0x3B0 and a chance for each at +0x3D0, and at +0x411 what it draws: 0 a sprite, 1 a model, 2 a trail.
+- Behaviour: one of 30 classes, `ptxu_Age` to `ptxd_Model`, each with its size and fields in the table in src/particles.rs. The fields are
+  from the game's own description of each class. 68 of them have a name whose joaat, with capitals as written, is the
+  field's hash. Guesses from values: in `ptxu_Size` 0x1F641348 is the least size, 0x3DC78098 the most and 0xA67A1155 the size over its
+  life, and in `ptxu_Colour` 0xE7851995 and 0xC1444D14 are the two ends of the colour.
+- Shader, 0x1D0 bytes (0x144ADCE80): 26 f32 constants, seven curves of up to 16 points from +0x68 (u16 times, half or f32 values), 14 textures by name64 at
+  +0x110 (419 of the 425 are in `vfx/ttdb_vfx.ttpf`), pairs of hashes at +0x190 that are its options, its variant at +0x1C8.
+- The curves are there twice. The behaviours' (texture at the particle's +0x1B8) and the shader's (at the shader's +0x1A8) are also baked
+  into two small textures of four halves a pixel, and the constants are in a buffer too. In the behaviours' one the first two
+  rows have a pixel for each of 29 curves: the value, or NaN and the row that holds the curve at 16 times. Which copy the game draws from is not tested,
+  so an edit changes both.
+- Baked row: 256 bytes, 16 pixels of four halves and 128 zero bytes. Pixel i is the curve at the time f32(i) * (1 / 15), all in f32: before the first
+  key the first value, after the last key the last one, and between two keys the value on the line, with the second key's 1 / (time since
+  the key before). The half is the f32 with its last bits cut off, not rounded. A curve with one key is only a pixel in the first
+  two rows, at its place in the order of the 29. The ones with more keys have rows from 2 on, in that order.
+- The evolutions' texture has eight rows of index and then a row for each evolved curve that is one of the 29, in the order of the curve and
+  then of the evolution. The index has four pixels for each of the 29, a half for each evolution: (row + 0.5) / height, or 0 for none.
+- The shader's texture is 16 x 4. Row and channel of the seven curves: 0 and 0, 0 and 1, 1 and 2 (two values), 1 and 0, 0 and 2, 3 and 0, 3 and 1. A time is
+  u16 / 65535. vicerpf makes each baked row of all 226 files again from its keys with the same bytes, but for the last
+  bit in 27 of the shaders' curves.
+
+#### Surface mask (type 104) (zmsk; src/surfacemask.rs)
+
+Which kinds of deep surface one 512 m tile of the map has, for each 4 m cell: the game counts each bit over a
+region, and a bit's number is a place in its list of surface kinds (0x1401EFA40). Which kind each bit is, is not known. All
+1,476 entries of build 1.0.2.1 read. The file starts with 8 bytes:
+
+| Offset | Type | Meaning |
+|---|---|---|
+| 0x00 | u16 | bit 0 set: the values are u16, else u8. Set in all; vicerpf does not read the other |
+| 0x02 | u8 | the number of parts, 1 to 4. 1 in all |
+| 0x03 | u8 | 2 in all, not known |
+| 0x04, 0x06 | u16 | height and width in cells, 128 in all |
+
+A part is a grid stored by its lines, and a line has two runs of values (the sampler 0x144FB5720):
+
+| Offset | Type | Meaning |
+|---|---|---|
+| 0x00 | u32 | bit 0 set: a line is a column, else a row. Bit 1: +0x0C is larger than +0x10 |
+| 0x04, 0x06 | u16 | 128 and 128 |
+| 0x08, 0x0A | u16 | the first line stored, and the one after the last |
+| 0x0C, 0x10 | float | A, the value outside the two runs, and B, the value between them |
+| 0x14 | u32 | the number of values |
+
+Then 16 bytes for each line, twice `{ u16 start, u16 end, i32 base }`, and after the lines the u16 values. The
+value of a cell in a run is the one at `cell + base`. Before the first run and after the second a cell is A, between
+them B, and a line of zeros is A all over, like a line not stored. A value q gives `A + (B - A) * q / 65535`, and that
+times 65535 is the cell's bits.
+
+`tile_A_B` has its lowest x at `-13312 + (A - 1) * 512` and its lowest y at `-9728 + (41 - B) * 512`. The first row is
+the north one and the first column the west one. That fits the coast of the height maps, where the best match is with no shift. Of all cells 23,372,883 are 0. The
+others use bits 1 to 7 and 9: bit 1 in 17,134, bit 2 in 345,526, bit 3 in 114,701, bit 4 in 359,105, bit 5 in
+159,922, bit 6 in 28,665, bit 7 in 30,494, bit 9 in 1,895 cells.
+
 #### Type 66 (gfx)
 
 The place function 0x144033BD0 finds the entry's record in the store (0x14003B530), writes a name for
 the data in memory at the record's +0x14 (0x1414E7EB0, as for type 64) and passes it to 0x145A99D30
 (0x144033C89); what that returns goes to the record's +0x08 (0x144033C98). All 87 entries are in 7
-archives of data.rpf, 75 of them with a texture dictionary of the same name. The 15 different ones read
-begin `GFX` and the byte 0x2A, and their u32 at +0x04 is the file's length (15 of 15). Beyond that they
-are not decoded.
+archives of data.rpf, 75 of them with a texture dictionary of the same name.
+
+#### Menus (type 66) (gfx; src/menu.rs)
+
+A Flash movie, uncompressed, that begins `GFX` where a `.swf` has `FWS`. All 87 entries of build 1.0.2.1 read
+to their last byte:
+
+| Offset | Type | Meaning |
+|---|---|---|
+| 0x00 | 3 bytes | `GFX` |
+| 0x03 | u8 | the Flash version, 42 in all |
+| 0x04 | u32 | the file's length |
+| 0x08 | bits | the stage: 5 bits that say how many bits a number has, then four numbers (x from, x to, y from, y to) in twentieths of a pixel, then zeros to a whole byte |
+| then | u16, u16 | frames a second in 256ths, and the number of frames, which is the number of tags of kind 1 in all 87 |
+
+Then come the tags to the end of the file. A tag is a u16, its kind times 64 plus its length. A length of 63 means a u32 with
+the length follows. The last tag is of kind 0. A sprite (39) holds a u16 id, a u16 frame count and tags of its own up to
+a tag of kind 0. The kinds are those of a `.swf`, among them 87 scripts (82), 122 fonts (75) and 1,305 sprites, but for two:
+
+- 1000, the first tag of all 87: u16 0x0401, then a few numbers not known, then the menu's name with its length in a
+  byte before it.
+- 1009, a picture, 880 in all: u16 id, u16 0, u16 0x0E, u16 width, u16 height, u8 0, then the texture's file name
+  (`<menu>_I<id in hex>.dds`) with its length in a byte before it. The pixels are in the texture dictionary beside the menu.
+
+The game's own reader of the tags was not found, so this is from the files and from how a `.swf` is laid out. All 87 go to a
+`.swf` and back to the same bytes. An edited one was not tried in the
+game.
 
 ## Entry formats `convert` reads
 
@@ -1561,9 +2192,9 @@ A texture's stored bytes are `elements * bytes an element`, both from the header
 decodes have an element of a 4x4 block (8 bytes: DXGI 70 to 72 and 79 to 81; 16 bytes: 73 to 78, 82 to
 84, 94 to 99) or one pixel (8 bytes: 10; 4 bytes: 24, 27 to 32, 34, 41, 87 to 93; 2 bytes: 49, 53 to
 57; 1 byte: 61, 65), and +0x0C gives those sizes in every texture of them (all 6,738). The 132
-textures of DXGI 10, 24, 34, 41, 49, 61 and 65 (9 dictionaries) were left out by earlier builds; 14 of
-them read now, the other 118 are volumes, which vicerpf does not read in any format (177 arrays and
-volumes in all). A texture without a name is named by its hash.
+textures of DXGI 10, 24, 34, 41, 49, 61 and 65 (9 dictionaries) were left out by earlier builds: 14 of
+them are plain textures and 118 are volumes. There are 120 volumes in all, and vicerpf reads the 112
+with one level and 8-byte pixels. A texture without a name is named by its hash.
 
 What a dictionary written from nothing needs (src/ytd.rs), read from 13 dictionaries of the Xbox build with 321
 textures:
@@ -2716,8 +3347,8 @@ dictionary's or a fragment's drawables without their own roots.
 - Skin: slots 20 and 21 of the declaration hold a vertex's bone numbers, slots 16 and 17 their weights
   (size 4, format 0x1C: four bytes of 255). Slot 20 of size 1 (format 0x3E) or 2 (0x39) is one number
   and comes without weights: the vertex follows that bone alone. Size 4 (0x1E) is four bytes, size 8
-  (0x0C) four u16, size 16 (0x03) four u32 whose low 12 bits are the number; the 20 bits above are not
-  decoded (they are set in parts of cloth: a canopy, a shirt). With slots 17 and 21 a vertex has eight
+  (0x0C) four u16, size 16 (0x03) four u32 whose low 12 bits are the number; the bits above say more in
+  heads (Face shapes (type 103)) and are not decoded in parts of cloth (a canopy, a shirt). With slots 17 and 21 a vertex has eight
   bones. A vertex's weights add up to 255, or to less in some vertices that use all of four bones
   (4,483 of 713,679 vertices of one ped archive, 26 of 5,138,752 of the weapons archive).
 - What a bone number means is said by the model: +0x14 u16 the number of bones it uses (each of its
@@ -2848,7 +3479,7 @@ dictionary's or a fragment's drawables without their own roots.
   clothes' `_ab` is not drawn by the game (above). A part converted by itself is unchanged.
 - The game's axes are Z up; glTF's are Y up.
 
-Not read by vicerpf: tangents, colours, the lower levels of detail, a fragment's physics, a
+Not read by vicerpf: tangents, colours, the lower levels of detail, a
 part's skeletons behind +0xA0 of its drawable. A ped's part is joined to the ped's skeleton only when
 `convert` is told the fragment that holds it; of a part's own bones only the face rig's top bone is
 hung on the ped's. The textures the game makes for a ped at run time (0x1404D3AF0) are not made: a
@@ -3114,7 +3745,7 @@ Worked out from the data on 2026-12-17, checked on 184 clips (a sprint landing a
 clip_male_generic.rpf). Offsets are in the decoded entry; pointers are 0x50000000 plus the offset.
 
 - A clip holds one animation per rig part, each sampled at its own rate over the same time: in the clips
-  looked at, the body (116 to 148 tracks) at 30 fps, neck, head and toes (6 tracks) at 15 fps, the fingers
+  looked at first, the body (116 to 148 tracks) at 30 fps, neck, head and toes (6 tracks) at 15 fps, the fingers
   (38 tracks) at 10 fps. An animation is 0x70 bytes: u16 frames at +0x14, u16 frames a sequence at +0x16
   (sequence k starts at frame k times it; neighbours share a frame), f32 duration at +0x18 (frames - 1 over
   the rate), its name at +0x20 (`pack:/biped_q5_finger_q3@biped@0@30_0.anim`), the sequence pointers at +0x40
@@ -3122,31 +3753,46 @@ clip_male_generic.rpf). Offsets are in the decoded entry; pointers are 0x5000000
 - A track is 12 bytes: u32 bone (joaat of the lowercase bone name: SKEL_L_Calf is joaat("skel_l_calf"), 0 for
   a track of the whole ped), u32 kind (joaat of a lowercase name: `bonerotation` 0x98E1750C, `bonetranslation`
   0xF791A95F, `bonescale` 0x7AAA9F60, `genericcontrol` 0x2DEEFADD, `generictranslation` 0xF5C3A5B6,
-  `cameratranslation` 0x6DDEF121, `footcyclephase` 0xAF65CA97; 12 more not named), u32 format (0 quaternion,
+  `cameratranslation` 0x6DDEF121, `footcyclephase` 0xAF65CA97, `camerarotation` 0xD9AD1A74, `genericrotation`
+  0xD1E00769, `facialtranslation` 0x364D3BDB, `moverabsolutetranslation` 0x7E58C0A0, `moverabsoluterotation` 0x103CA38A,
+  `moverabsolutescale` 0x39D10D6A, `moverdeltatranslation` 0x70977DD5, `moverdeltarotation` 0x70D27729,
+  `moverdeltascale` 0x81F6ED4E; others not named), u32 format (0 quaternion,
   2 vector, 4 float). Track i owns slots 4i to 4i+3.
 - A sequence: a 0x20-byte header (u32 offset of the frames from +0x20 at +0x0C, u16 frames at +0x16, u16 bytes
-  a frame at +0x18, u16 quantized bits a frame at +0x1C), the channel data from +0x20, the frames, then 11 u16
+  a frame at +0x18, u16 words of type 5 data at +0x1A (5 and the palette's for each channel), u16 quantized bits
+  a frame at +0x1C, without the 32 of each type 3 channel), the channel data from +0x20, the frames, then 11 u16
   counts and a list of slots for each channel type, each list padded to a multiple of 4 entries with the
   part's slot count (4 x tracks). An entry is a slot, 4 x track + component.
 - Channel data, in type order: 0 static quaternion (3 f32, w = sqrt(1 - x2 - y2 - z2)); 1 static vector
-  (3 f32); 2 static float (f32); 4 quantized float (u32 bits, f32 scale, f32 offset); 5 indirect quantized
+  (3 f32); 2 static float (f32); 3 raw float (no data); 4 quantized float (u32 bits, f32 scale, f32 offset); 5 indirect quantized
   float (u32 index bits, u32 value bits, u32 n, f32 scale, f32 offset, then n words of palette, value bits an
-  entry); 10 linear float (a block of its own, below). Types 7 and 8 carry no data: 7 rebuilds a quaternion
+  entry); 9 and 10 linear float (a block each, below). Types 7 and 8 carry no data: 7 rebuilds a quaternion
   from the three values its slots got (the entry is 4 x track + the missing component, sqrt(1 - the others
-  squared)), 8 normalizes four. Types 3, 6 and 9 never had a channel; vicerpf refuses a clip that uses one.
-- A frame is one little-endian bit string: each type 4 channel's bits in list order (value = n x scale +
-  offset), then each type 5 channel's palette index, padded to a 32-bit word.
+  squared)), 8 normalizes four. The game has no code for type 6: its decoder steps over the list.
+- A frame is one little-endian bit string: each type 3 channel's f32 as it is, then each type 4 channel's
+  bits in list order (value = n x scale + offset), then each type 5 channel's palette index, padded to a
+  32-bit word.
 - A linear float block: u32 its length in words, then three bytes (lane offset bits, start bits, rows), f32
   scale, f32 offset, header bits, then 8 lanes of rows words, interleaved word by word. Frames go in chunks of
   64, each with a lane bit offset and a start value; each 8 frames of a chunk have one field width, in unary;
   frame f's field is in lane f mod 8; a field is a zigzag second difference, so the value is a running sum of a
-  running sum from the chunk's start.
+  running sum from the chunk's start. That is type 10. Type 9 is the same with 4 lanes and a field width for
+  each 4 frames. The game reads both from the same place, so a sequence has one or the other. When the top bit
+  of the u16 at +0x14 is set, type 9 has another form (0x1447AC4D0) that vicerpf refuses.
+- The game's decoder is 0x144F3B060, one call for each type: 0 0x144F3BC60, 1 0x144F3B4D0, 2 0x144F3B650,
+  3 0x144F3B840, 4 0x144F3B580, 5 0x144F3B730, 7 0x144F3C090, 8 0x144F3B990, 9 0x144F3C590 and 10
+  0x144F3C8C0, the last only when the u16 at +0x14 has one of the bits 1 to 11.
 
 Checked: quaternions come out unit length (46,410 in a female walk, `a_walk_clip_decodes_into_its_parts`); a
 walk's thighs swing in opposite phase; static rotations are the ped's rest pose once turned to glTF's axes (x,
-z, -y, w); 39,413 linear float headers are used to their last bit. Not known: the u16 at +0x1A of a sequence,
-its root motion data, and two lists of records each clip has (6 and 47 in the sprint landing) that the tracks
+z, -y, w); 39,413 linear float headers are used to their last bit. Not known: a sequence's root motion data, and two lists of records each clip has (6 and 47 in the sprint landing) that the tracks
 don't need.
+
+The u16 at +0x14 is 2 in all 9,336 sequences read for it (each 40th `.zad` and `.zcd`), with and without linear float
+channels, so it does not say which of types 9 and 10 a sequence has. No type 9 is in them.
+
+A clip can hold two animations that move one bone: 520 of 1,562 `.zcd` and 116 of 638 `.zad` do. No animation has a
+bone's rotation or translation twice.
 
 Writing back (src/clip.rs `replace`): a sequence's u32 at +0x04 is its length after the header, and the u32 at
 +0x10 is 0x20 more than the end of its slot lists. They are equal but in the body part, whose sequence holds
@@ -3155,6 +3801,169 @@ u32 at +0x34 is its longest sequence's +0x04 plus 0x20. The byte at +0x1E is 11,
 The u32 at +0x00 is not known: it is not crc32, adler32, joaat or FNV-1a of the sequence's bytes, and vicerpf
 keeps it. Sequences sit 16-byte aligned. A clip that grows past its memory block, or whose new sequence would lie across two, is padded to a whole 64 KiB: one
 block more than its page map has slots for stops the game at an assert when it loads the clip.
+
+### Motions (`.zpm`, type 70; src/motion.rs)
+
+A motion is a set of clips and how to blend them: a walk is one clip for each speed and turn, and a parameter
+of the game (a speed, a slope) says how much of each to play. All 8,443 entries of build 1.0.2.1 read, with 17,247
+motions in the 8,440 of anim.rpf. The root is the one of the named dictionaries above:
+
+| Offset | Type | Meaning |
+|---|---|---|
+| 0x38 | pointer | the name, as in the table above; its joaat at +0x68 |
+| 0x48 | pointer | u32 +0x50 buckets, each a chain of nodes `{ u32 key, u32, pointer to the motion, pointer to the next }`; u32 +0x58 is the number of motions |
+| 0x70 | list | the clip dictionaries the motions use: 16 bytes each, the joaat at +0x08 |
+| 0xA0 | pointer | a graph of nodes, u32 +0xA8 bytes, not decoded |
+
+A list is a pointer, the count as a u16 and the room for items as a u16. A motion:
+
+| Offset | Type | Meaning |
+|---|---|---|
+| 0x28 | u32 | the joaat of its file name (`idle.motion`) |
+| 0x30 | pointer | its path, up to a zero byte |
+| 0x58 | u32 | its kind: 1 has one part, 2 has a list of parts |
+| 0x5C | u32 | the number of parameters |
+| 0x60 | list | its clips: 16 bytes each, the clip's joaat at +0x08 and its dictionary's at +0x0C |
+| 0x70 | list | one record of 0x28 bytes for each clip: +0x00 float seconds, +0x08 a list of pairs of floats, the clip's time curve |
+| 0x90 | list | its blend points: each a list of `{ u32 clip, float share, float }`, nearly always of one clip |
+| 0x120 | pointer or list | kind 1: a place in the graph. Kind 2: its parts, 0x38 bytes each: +0x10 the time object, +0x18 the weights object, u32 +0x20 the first clip, +0x24 clips, +0x28 the first blend point, +0x2C blend points |
+| 0x130 | pointer or list | kind 1: the time object. Kind 2: pointers to its layers, objects with a kind at +0x08 (1, 2 or 4), not decoded |
+| 0x138 | pointer | kind 1: the weights object |
+
+The time object turns the motion's phase, 0 to 1, into each clip's time. Its kind is the u32 +0x08 and it has a
+list at +0x10 with one item for each clip. Kind 1 (0x14516E9A0): a float, the seconds of the clip that go by in one
+phase. Kind 2 (0x14516EBF0): 0x20 bytes, a list of pairs of floats (phase, time), then the floats +0x10 from, +0x14
+to and +0x18 seconds.
+
+The weights object says how much each blend point of its part plays. Its kind is the u32 +0x08, and +0x10 is a list
+of its parameters, `{ u32 joaat of the name, u16 slot, u16 part of a vector or 0xFFFF }` (0x14512AE40):
+
+| Kind | Parameters | The rest |
+|---|---|---|
+| 1 | 0 | nothing: one point |
+| 3 | 1 | +0x20 a list of `{ u32 point, float place }` in rising order, the floats +0x30 and +0x34 the range. Between two places the two points share the weight (0x14086D7A0) |
+| 4 | 2 | +0x30 the cells, +0x40 their grid, u32 +0x90 the number of points, +0x94 the lowest and highest value of each parameter (0x1453FEFB0) |
+| 5 | 3 | the same, with a grid that has layers |
+| 6 | 4 | +0x20 a list of lists of cells, +0x30 a list of their grids, +0x40 a float for each grid: its place on the fourth parameter. u32 +0x50 the number of points |
+| 8 | 5 | +0x20 and +0x30 as kind 6; +0x40 flat cells that name grids, and +0x50 the grid of those, over the last two parameters |
+
+A grid is 0x50 bytes: u32 cells, u32 cells of a layer, then the i32 numbers of the first and the last line in x, y
+and z, six floats, the size of a cell as three floats at +0x38 and one over each. A cell has the weights at its
+corners, x first, then y, then z; between the corners they blend evenly. A corner is a few u16, each
+`point << 7 | weight`, with the weight of 127 parts. A flat cell is 24 bytes, 4 corners of 3. A cell of a grid with
+layers is 64 bytes, 8 corners of 4. The lists of these count halves of 32 bytes, and hold one cell more than the grid.
+The points are numbered from the first one of the part.
+
+Checked on all 8,440 entries of anim.rpf: a corner's weights sum to 126, 127 or 128, a grid has as many cells as its
+sides give, the dictionaries at +0x70 are the ones the clips name, and the parameters are as many as the kind needs.
+Read from the code and the files, not tried in the game.
+
+### Motion matchers and pose sets (`.zmmd`, type 102, and `.zpmd`, type 69; src/matcher.rs)
+
+A motion matcher picks the clip a movement goes on with. It has one row of numbers for each moment of its clips: where
+some bones are, how they are turned and how fast they move. The game makes the same row from the ped as it is now and
+takes the moment whose row is closest. The roots are those of Types 78, 69, 109 and 67, 70, 102 above: the first set of
+buckets has the matchers (180 in the 142 files), the items at +0x70 name other files. All pointers are to the virtual
+block. An array is `{ u32 count, u32 room, pointer }`, 16 bytes.
+
+Matcher, 0x1C0 bytes (placed by 0x14155A200):
+
+| Offset | Type | Meaning |
+|---|---|---|
+| 0x18 | pointer | back to the root |
+| 0x20 | pointer | the rows and how they are compared, below |
+| 0x28 | 16 bytes | an id |
+| 0x38 | pointer, u16 length | the name, like `pack:/male.motionmatcher`; the joaat of `male` is the node's key and is at +0x188 too |
+| 0x50 | array | the ranges, 0x18 bytes each: f32 start in seconds, f32 rows a second, f32 -1, u32 clip, u64 0 |
+| 0x60 | array | u32 for each range and one more: its first row |
+| 0x70 | array | u16 for each clip and one more: its first range |
+| 0x90 | array | the clips again, 16 bytes: u64 0, u32 joaat of the clip, u32 joaat of the dictionary; in 36 of 180 |
+| 0xA0 | hash table | the clips, 16 bytes: u32 joaat of the clip, u32 hash of the dictionary, u32 clip, u32 0 |
+| 0xB0 | array | a byte for each clip, not known |
+| 0x110 | array | one u32, the number of rows |
+| 0x170 | hash table | entries of 8 bytes, not known |
+| 0x18C | u32 | the joaat of the root's name |
+| 0x190, 0x198 | u32 | not known |
+
+A hash table is `{ u32 groups, u32 entries, pointer }`. A group is 16 bytes, one for each of its places (0x80 is an
+empty one, any other the low 7 bits of the entry's hash), and then the 16 places.
+
+The hash of a dictionary is the joaat of its whole name, only started from 0x9DC4309B and not from 0. It gives a name to
+498 of the 504 dictionaries. Two more are a plain joaat and four have no known name. All 36 matchers with a list at +0x90
+agree.
+
+Row `i` of a range is the moment `round(start * rate) / rate + i / rate` of the clip, in seconds. A half rounds to the even
+number. In the game's files the rates go from 2.5 to 40 rows a second.
+
+The rows (built by 0x144823CF0), 0x128 bytes for kind 1 and 0x158 for kind 3:
+
+| Offset | Type | Meaning |
+|---|---|---|
+| 0x28 | pointer | the skeleton: bones at +0x28, 0x50 bytes each, u16 +0x6C of them (+0x6A when that is 0); a bone has its joaat at +0x1C, its name at +0x30 and its parent at i16 +0x46 |
+| 0x30 | pointer | what the rows are measured from, below; null in all 31 of kind 3 |
+| 0x38 | array | pointers to the features, below |
+| 0x48 | hash table | from a feature's hash to its number |
+| 0x68 | array | none or one u32, not known |
+| 0x7C | u32 | a hash of the features |
+| 0x80, 0x82 | u16 | the bytes of a row's numbers as f32, rounded up to 32 and not |
+| 0x90 | array | u32 flags for each row: a search passes over a row that has none of the flags it wants |
+| 0xA0 | array | what each row was measured from, 0x30 bytes: rotation, position, scale; empty in kind 3 |
+| 0xB0 | array | the weights of the numbers, f32 in steps of 32 bytes; they add up to 1 and the ones left over are 0 |
+| 0xC8 | u8 | the kind: 1 (149 matchers) or 3 (31) |
+| 0xE8 | array | the numbers as half floats, in units of 32 bytes |
+
+How far a row is from the ped is the sum of `weight * (number now - number of the row)^2` (0x141BA8920).
+
+Kind 1 has row after row, each in whole units of 16 numbers. The rows are counted at u32 +0xF8, the numbers of a row at u32
++0xFC and the units of a row at u32 +0x100. 0x14211BFE0 looks at every row.
+
+Kind 3 has units of two numbers of eight rows. The rows are at u32 +0x128, the units for eight rows at u16 +0x12C and the numbers of
+a row at u16 +0x12E. The array at +0xF8 is the order the numbers are in. The array at +0x108 has three levels of 0x20
+bytes, each an array of the least and an array of the most of every number: a box of 4,096, of 256 and of 16 rows. The
+game passes over a box that can't be closer than the best row so far (0x141981AD0). All 31 have the exact least and most of their rows.
+
+What the rows are measured from has its kind at u32 +0x08:
+
+| Kind | Fields |
+|---|---|
+| 1 (56) | the weighted middle of some bones: +0x40 array of their joaats, +0x50 array of f32 weights, u8 +0x60 flags (1: on the ground, 2: turned about the z axis only); rotation, position and scale at +0x10, +0x20 and +0x30 are not used by the rows |
+| 2 (93) | the weighted middle of two bones, turned along the line between them: joaats at +0x10 and +0x14, f32 weights at +0x18 and +0x1C |
+
+A feature has its first number at u32 +0x08, how many at u16 +0x0C and its kind at u16 +0x0E. Its parts are there when
+their flag is, in the order of this table:
+
+| Kind | Flag | Part |
+|---|---|---|
+| 1, a bone (1,842): joaat +0x18, u8 flags +0x1C | 1 | position, 3 numbers |
+| | 8 | rotation, 6 numbers: its x and its y axis |
+| | 2 | velocity, 3 numbers, metres a second |
+| | 4 | angular velocity, 3 numbers; in no file of the game |
+| 5, the path of the ped's root (31): u8 flags +0x3C | 1 | position, 3 numbers |
+| | 2 | facing, 6 numbers |
+| | 4 | direction, 3 numbers |
+| | 0x20 | time, 1 number; in no file of the game |
+
+A path feature also has four hashes at +0x18 to +0x24 whose names are not known, the bone at +0x28 (0 is the root), a time
+at f32 +0x34 and a step at f32 +0x38. Its flag 8 is the other way round, 0x10 counts the time from the clip's end and 0x40
+sets the height to 0. Of the 31, 19 have only the position: how far the clip still goes. 11 have the direction of the
+last 0.166 s. All numbers of a part have the same weight.
+
+The rows were worked out again from the clips and compared: 31,415 of 32,645 positions are within 1 cm, 4,334 of 4,633
+rotations within 0.03, and all 976 rows of path features tried fit. 23,697 of 29,511 velocities are within 5%. The ones that don't fit
+are mostly of the 8 matchers with 40 rows a second and of a few animals, and why is not known.
+
+The pose set (placed by 0x141D82F40) is one, `pack:/male.pmdb`, with 17 poses like sitting, lying and kneeling. It has a
+pointer to pointers to its poses at +0x20 (u16 count +0x28), its 14 bones at +0x30 (u16 count +0x38, 16 bytes each: joaat, f32
+weight, f32 1 / weight, 0), its name at +0x40 and a skeleton at +0x50. A pose has the plain joaats of its dictionary and its
+clip at +0x00 and +0x04 and a pointer to its points at +0x20: `{ pointer to 4 f32 each, u16 count, u16 count, pointer to
+the weights, u16 count }`, then the least and the most of the points at +0x20 and +0x30 and the sum of the weights at +0x40. There are 28
+points, the 14 of the bones twice, the same both times. A point is `pelvis + (bone - pelvis) / weight` at the start of the
+clip (17 of 17 poses).
+
+To compare two poses the game turns one about the z axis and moves it until it fits best (0x1416B4130), and takes the
+weighted mean of the squared distances (0x141A03890).
+
+All 143 files read. Writing a changed matcher back is not done: its rows would have to be made again from its clips.
 
 ### AWC sounds (untyped entries `.awc`, by the magic `ADAT`; src/awc.rs)
 
@@ -3180,7 +3989,7 @@ count of 69,285 here did not say what it counted).
 - Tag: u64 = `type << 56 | size << 28 | offset`. 0x55 data, 0x76 sound format, 0x48 music format, 0xA3
   seek table, 0x36 peaks, 0xBD markers (rare).
 - Sound format (0x76, 32 bytes): u32 samples, u32 loop start (-1: none) at +0x04, u16 rate (48000) at
-  +0x08, s16 headroom, u32 samples again at +0x0C (for a PCM sound; 0x02 below differs), u16 the first
+  +0x08, s16 headroom, u32 samples again at +0x0C (the sound's length; 0x02 and 0x05 below have another first count), u16 the first
   peak at +0x1A, u8 codec at +0x1C, u8 1 at +0x1D. The u16 at +0x16 repeats the loop start (0xFFFF for
   none) in the 17 PCM sounds of vehicles.horns.awc (two with a loop start, 7011 and 3937; the others none).
 - Codec 0x0B is Opus. The data is pages of 2 KiB: u16 length and an Opus packet, repeated until a zero
@@ -3201,30 +4010,39 @@ count of 69,285 here did not say what it counted).
 - Codec 0x00 is 16-bit PCM, little-endian, mono: in all 19 sounds the data size is the header's sample
   count times 2, and the little-endian reading is the smoother one (mean step against mean level) in
   all 19. The data is the samples and nothing else (no pages). Tags are 0x55 and 0x76, and 0x36 on 4.
-- Codec 0x02 is not PCM and vicerpf does not decode it. Its data (4 bytes per u32 of the header's first
-  field, in all 227 sounds, all of them in core.system.rpf) is little-endian floats in blocks of 2,048,
-  and the last 8,192 bytes are a table, not floats: they begin with the word 0xFFFFACE1 (a NaN as a
-  float) followed by u16 pairs (32, 9, 16, 19, ...). Seen in 227 of 227 sounds: the float at index
-  1 + 2,048k of every block is exactly 0; the table starts at the data's size minus 8,192, which is a
-  multiple of 8,192; the header's u32 at +0x0C is smaller than the one at +0x00 (17,224 against 40,960 in
-  car_interior_generic): +0x00 counts the stored floats, table included, and +0x0C is the sound's
-  length in samples; the peaks tag 0x36, on 181, has floor(+0x0C / 4096) - 1 values. Read as a
-  signal, the first block of car_interior_generic is a decaying burst (block RMS 0.8, then falling) and
-  has 759 values beyond +-1 (the largest 5.87) over its blocks, so it is not a recording of the sound
-  and a WAV of it (what earlier builds of vicerpf wrote) was noise. The executable has class names for a
-  convolution impulse-response sound and for convolution (file offsets 0x67830DA and 0x6784E79), and
-  the blocks fit overlapping, zero-padded FFT partitions of an impulse response (an inverse
-  transform of block 0, read as 1,024 interleaved complex bins, has its energy in one half; the
-  partitions' energies run on from block to block): not confirmed here, not decoded. A
-  sound of this codec is listed with no data, `convert` names the codec, and a mod cannot replace it.
-  Its tags are 0x55 and 0x76, and 0x36 on 181 of the 227.
-- Codec 0x05 (32,000 Hz, a few hundred bytes of data per 1,000 samples: 14,336 bytes for 45,568 samples in
-  the one looked at) is compressed, in 2 KiB blocks, and vicerpf does not decode it. vgmstream's table
-  gives 0x05 as XMA2; nothing here confirms or refutes that.
+- Codec 0x02 is an impulse response (a reverb: car_interior_generic), mono, stored as blocks of frequencies.
+  In all 227 sounds, all of them in core.system.rpf:
+  - The data is n blocks of 2,048 little-endian floats, then a table of 8,192 bytes. The header's first
+    u32 is the data's size / 4, table included. The u32 at +0x0C is the sound's length in samples.
+  - A block is the Fourier transform of 2,048 samples, not scaled. Float 0 is frequency 0, float 1 is 0,
+    then come frequencies 1 to 1,023 as real and imaginary part. The inverse, divided by 2,048, gives the
+    samples.
+  - Block k (from 0) holds the samples (k - 1) x 1,024 to (k + 1) x 1,024. So the first half of block 0 is
+    silent, each other first half is the second half of the block before (within 0.001 of the peak), and
+    the sound is the second halves in a row. After the length in the header it is silent.
+  - n is ceil(length / 1,024) + 2, and at least 19.
+  - The s16 at +0x0A is a gain in 1/100 dB. The peaks (+0x1A and tag 0x36) are those of the sound times this
+    gain, so they were measured before the sound got its level.
+  - The table starts with the u16s 0xACE1 and 0xFFFF, then 15 pairs of u16 (values, block), then 0s. The
+    values are from 768, 640, 512, 256, 128, 64, 32 and 16 and never rise; the blocks never fall, and the last is
+    n. It fits a list of how many frequencies still matter from which block on: above that many every
+    one is at least 31.5 dB below the loudest. What reads the table was not found.
+  The tags are 0x55 and 0x76, and 0x36 on 181 of the 227.
+  vicerpf writes the sound as a WAV file of 32-bit floats (`awc::tests::every_impulse_response_and_xma2_sound`).
+- Codec 0x05 is XMA2, mono. In all 1,818 sounds, all of them in core.vehicles.engines.rpf:
+  - The data is packets of 2,048 bytes. A packet starts with a big-endian u32: 6 bits the count of frames
+    that begin in it, 15 bits where the first begins (0), 3 bits 1, 8 bits packets to skip (0). So no frame
+    crosses from one packet into the next.
+  - A frame is 512 samples. The header's first u32 is all frames times 512, and the u32 at +0x0C is the
+    sound's length, 384 to 895 less.
+  - The seek table (0xA3) is the first sample of each packet: 512 for each frame before it.
+  - 6 sounds loop, from sample 0. Their rates are 32,007 to 32,040, the others' 32,000.
+  vicerpf copies the packets into an XMA file (RIFF, format 0x0166) and does not decode them. ffmpeg decodes
+  all 1,818 of these files with no error. The length it gives is the header's, up to the next multiple of 128.
 - Where the numbers come from: vgmstream's AWC reader (src/meta/awc.c) gives 0x00 and 0x01 as 16-bit PCM
   and 0x05 as XMA2, and reads the codec of a 0x76 header at +0x1C and of a 0x48 channel at +0x0C of its
-  16-byte entry; it has no 0x02 and no 0x0B (its Opus is 0x0D). Codec 0x0B as Opus and what 0x02 is not
-  and is are from the data above and the executable's class names. In the game the header reader 0x1401104C0 copies each music channel's entry
+  16-byte entry; it has no 0x02 and no 0x0B (its Opus is 0x0D). Codec 0x0B as Opus, 0x02 as an impulse
+  response and 0x05 as XMA2 are from the data above. In the game the header reader 0x1401104C0 copies each music channel's entry
   into a 32-byte record (sample count to +0, the u16 at +0x0A to +0x08, the codec byte of +0x0C to +0x1C,
   the byte of +0x0D to +0x1D, which it sets to 1 when it is 0 or 0x10); where the game then picks a decoder
   by that byte was not found.
@@ -3241,12 +4059,15 @@ count of 69,285 here did not say what it counted).
   9,280,459 data places, 8,895,373 start where the one before ended or one byte after (an even offset);
   the rest are padded: 322,468 tags 0xBD by 2 (to a multiple of 4), 57,859 tags 0x5C by 8, 4,430 tags 0x55
   by 2 to 14 (and 1 by 11), 194 tags 0x55 by 16 or more (to a multiple of 2,048), 47 tags 0xD9 and 39
-  tags 0x5A by 2, and 48 more tags 0x5C by 2 to 14. Given every file's own bytes for each tag, `import` lays 70,843 files (those up to
+  tags 0x5A by 2, and 48 more tags 0x5C by 2 to 14. By kind, the offset is always a multiple of 16 for a
+  music stream's data (3,781 of 3,781) and a PCM sound's (19 of 19), of 2,048 for a sound's of codec 0x02
+  or 0x05 (2,045 of 2,045), and of 4 for 0xBD (648,915 of 648,937), 0x5A and 0xD9; an Opus sound's data
+  starts at any even offset. Given every file's own bytes for each tag, `import` lays 70,843 files (those up to
   8 MiB) out as stored.
 - The u32 of bit 22 (0x400000) is where the part the game loads ends: in all 47 flagged files of 400
   sampled it is the end of one tag's data, and more data follows it. In vehicle.speed.wind.awc (98,672
   bytes) it is 48,752. vicerpf moves it with that tag's data when it lays a file out again.
-- The bank table. `audio.rpf/core.metadata.rpf/85428c98e5b4a8a6` (no name known) lists the size of
+- The bank table. `audio.rpf/core.metadata.rpf/85428c98e5b4a8a6` (`config/audioconfig_common.dat26.rel`; Audio settings, below) lists the size of
   every bank the game loads. A bank is the joaat of `<pack>/<bank>`, as `core.resident/hud` for
   `audio.rpf/sfx/core.resident.rpf/hud.awc`. It has two kinds of record:
   `{ hash, size, loaded, header, slot, 4 }` for 746 banks, and
@@ -3267,12 +4088,14 @@ count of 69,285 here did not say what it counted).
   stop 2 bytes short of a page's end). Tag 0xA3 holds each block's first unit. The game's files page
   each channel without a break and repeat a page that crosses a block's start (its skip says how far in
   the block starts); a channel's last block does not count its last packet.
+  481 of the 582 cutscene banks have such pages. The skip is not always the length of the repeat (65 times it
+  isn't), so vicerpf goes by each page's first unit and takes the packets once.
 
 Writing back (vicerpf): a WAV file (mono, 16-bit integer, for codec 0x00) for a PCM sound replaces its
 data; the two sample counts and the rate of the format header follow the file, a loop start (+0x04 and
 the u16 at +0x16) that the new length does not reach becomes none (0xFFFFFFFF, 0xFFFF), and the peaks
 (0x36) are measured again (none left when the length gives none: the tag stays with no bytes, as a
-header cannot lose a tag; not tried in the game). A sound of codec 0x02 or 0x05 is not replaced. An Ogg
+header cannot lose a tag; not tried in the game). A sound of codec 0x02 or 0x05 is not replaced: only its own file, not edited, is taken. An Ogg
 Opus file's packets go into new pages with a new seek table; the format's two sample counts are updated;
 the peaks are measured again from the decoded sound. So are the loudness records (0xB2, `{u32 sample, f32
 level}`): one for each 400 ms window from every 4,800th sample that fits, `(samples - 19200) / 4800 + 1` of
@@ -3283,8 +4106,8 @@ stream; measured again from their own sound, 122 of 123 speech sounds land withi
 records (median per sound; the ignored test `awc::tests::loudness_records_measured_again_land_near_the_games`). A music stream is laid out again block by
 block, each block starting on a packet. Then the whole file is laid out again (src/awc.rs `relayout`):
 the header, each tag's bytes in the original's order, each after the one before with the smallest of
-the paddings 2, 4, 16 and 2,048 that puts the original's offset after the one before it (else the
-original's gap), and nothing after the last, so that no replaced byte remains and a replacement of the
+the paddings 2, 4, 16 and 2,048 that puts the original's offset after the one before it, but no less
+than its kind always has (else the original's gap), and nothing after the last, so that no replaced byte remains and a replacement of the
 same size gives the original's length (a music stream of 8 channels with every channel replaced by
 packets of the same count and size: the original's 66,374,416 bytes, differing only inside the packets;
 horns with a sound replaced by 5,000 samples and another by 30,000: 31,984 bytes more, the 32,000 of
@@ -3307,8 +4130,109 @@ Checked against:
   found. Each packet's first byte reads as an Opus table-of-contents byte (RFC 6716, 3.1), and the
   packets decode to the header's sample count plus 312 and at most one packet more. A music stream of one
   channel laid out again by vicerpf gives its own data and block table byte for byte;
-- codecs 0x00, 0x02 and 0x05: vgmstream's table (0x00 16-bit PCM, 0x05 XMA2) and the data (0x00, 0x02),
-  as said above; not checked against the executable.
+- codecs 0x00, 0x02 and 0x05: the data, as said above, and vgmstream's table for 0x00 and 0x05; not checked
+  against the executable.
+
+### Audio settings (`.dat<number>.rel`; src/audiosettings.rs)
+
+34 files of audio.rpf's `core.metadata.rpf` and the packs' `*.metadata.rpf` say how the game uses its sounds: which one plays
+when, how loud, and in what mix. They hold 724,619 items. Most of their entries show as a hash. `config/chunklist.txt` beside them
+gives the names, like `config/sounds_common.dat166.rel`. The number in the name is the type, and the first u32 of the file too:
+
+| Number | Type | Items | A file of it |
+|---|---|---|---|
+| 18 | Speech | 184,362 | speech2_common |
+| 20 | ModularSynth | 3,026 | optamp_common |
+| 25 | Curves | 6,541 | curves_common |
+| 26 | AudioConfig | 4,847 | audioconfig_common |
+| 41 | Categories | 168 | categories_common |
+| 61 | DynamicMixer | 12,715 | dynamix_common |
+| 86 | Music | 108,708 | music_common |
+| 166 | Sounds | 282,062 | sounds_common |
+| 581 | GameObjects | 122,190 | game_common |
+
+The parts follow one after the other. All numbers are little-endian:
+
+1. u32 the type's number (read at 0x14259FBC0).
+2. u32 the size of the items, then the items. The first u32 is 0x045A88EA in every file, and the first item starts at 4.
+3. u32 the size of the groups (0x1419CFCB0): u32 n, n of { u32 first, u32 count }, then the hashes the groups are made of.
+4. u32 a size and that many bytes. This part is not read.
+5. The index (0x141AB24D0): u32 n, n of { u32 joaat of the item's name, u32 its place in the items }. It is sorted by the hash's low
+   byte, then by the hash. An item ends where the next one starts.
+6. The same index with the u64 name64 of each name, only in types 61 and 581.
+7. List A (0x1425A03E0): u32 n, n places in the items that hold a hash of something outside the file. What it names is not known.
+8. List B, not known.
+9. List C (0x145561CF0): the places that hold the number of a group, or -1. Not in type 18.
+10. The names from other files (0x1425A0630): u32 n, n of { u32 hash, u32 flags }. Not in types 18 and 25.
+11. List D: the places that hold the number of a pair of part 10. Not in types 18 and 25.
+
+A place in a list is counted from the start of the file, so it is the offset in the items and 8. Every list is sorted, and no
+place is in two of them. The flags say which type the name is in. How many of the names were found there:
+
+| Flags | Type | Found |
+|---|---|---|
+| 1 | GameObjects | 100,563 of 100,650 |
+| 2 | Sounds | 258,737 of 258,910 |
+| 3 | GameObjects or Sounds | 2,280 of 2,281 |
+| 4 | Music | 88,543 of 89,358 |
+| 0x10 | ModularSynth | 2,443 of 2,445 |
+| 0x20 | AudioConfig | 851 of 851 |
+| 0x30 | ModularSynth or AudioConfig | 10 of 10 |
+| 0x40 | DynamicMixer | 5,962 of 5,966 |
+| 0x42 | DynamicMixer or Sounds | 345 of 345 |
+| 0x100 | Curves | 4,797 of 4,800 |
+
+The first byte of an item is its kind, and each type has its own kinds. Only the items of AudioConfig are worked out: u8 the kind,
+u24 where its name starts in the name table, u32 flags, and the value at +0x08. Kind 0 is a whole number, 1 one without a sign, 2 a
+float (12 bytes each), 3 a text (72 bytes), 7 a list of { u32 hash, u32 value } after its u32 count, 8 a slot for sounds (44 bytes).
+What the fields of the other types mean is not known.
+
+The two AudioConfig files have a name table each (the same name and `.nametable`): the names of the items in their order, each with a
+0 after it. The joaat of each name is the hash its item has in part 5 (4,543 of 4,543 and 238 of 238).
+
+### Small tables (src/tables.rs)
+
+**Duplicate textures (`ttdb/globalduplicates.ztdup`, `EDUP`)** are under Texture stores above.
+
+**Shader presets (`.spsdb`, `SPS1`)**, one file with 858. After the magic a u32 count, then each preset: its name, the
+shader's name and a byte (0 to 7, not known). A text is a u8 length that counts the 0 at its end, then the text. The
+game's reader 0x14249A480 looks the shader up by its name and leaves out a preset whose shader is not there.
+
+**Flat plants (`common.rpf/data/imposterextents.dat`)**: how much of its picture a plant fills when it is far away and
+drawn flat. A u32 count (801), then 0x510 bytes a model: its name64 twice (the reader 0x1426047C0 uses the second), then
+64 views of 5 boxes. A box is 4 bytes: lowest x, highest x, lowest y, highest y. 255 to 0 is an empty box. The first box
+of a view is never empty and is the largest. A model that is not in the file gets full boxes.
+
+**Type 14 (`.zdatb`)**, two files with a different header each. Both have their size at +0x04.
+
+The one in data.rpf holds 8 names of car parts: u16 1 at +0x02, the keys as a pool of texts at u16 +0x0E with its length at
+u16 +0x0C, and one table at +0x10: u32 +0x08 its rows and u32 +0x0C where they start, from the table. A row is 40
+bytes: the joaat of the key, a u16 length and the text.
+
+The one in story000_script.rpf lists the places of the story: shops, events, scene switches, secrets, contacts. It has 29
+tables with 4,456 rows. The header is 0x1C bytes: u32 +0x04 the size, u16 +0x08 the tables, u16 +0x0A the header's own size,
+u32 +0x14 the rows of all tables. The descriptions of the tables follow, one after the other:
+
+| Offset | Type | Meaning |
+|---|---|---|
+| 0x00 | u16 | size of the description |
+| 0x04 | u16 | columns |
+| 0x06 | u16 | where the columns start (0x3C) |
+| 0x08, 0x0C | u32, u32 | blocks of rows, and where their list starts |
+| 0x10, 0x14 | u32, u32 | rows, and where they start, from the description |
+
+A column is 0x190 bytes: u32 the hash of its name, u8 +0x05 the bytes of a cell. The rest is not known. The rows are stored a
+column at a time, each column from a multiple of 64. A cell with nothing in it is filled with the column's number and one.
+
+| Column | Bytes | Cell |
+|---|---|---|
+| 0x1E723101 | 8 | where the game keeps the row: u16 page, u16 slot, two more u16 |
+| 0x4348C901 | 8 | a bit for each column the row has a cell in |
+| 0xFF431401 | 24 | two u64 ids, the joaat of the name, the joaat of the kind (`shop`, `activity`, `secret`) |
+| 0xCE11CB07 | 24 | a place: joaat of the name, i32 index, x, y, z, a byte that is not known |
+| 0x9537B4A4 | 8 | the joaat of the script and of a second name |
+
+The other 29 columns are not known and come out as their bytes.
 
 ### Interiors (src/interior.rs)
 
@@ -3445,22 +4369,55 @@ The view draws triangles only; the other primitives are counted.
 
 #### Navmesh (type 79)
 
-Type 79 above has the root and the paged arrays. What the elements hold:
+Type 79 above has the root and the arrays. What the elements hold:
 
 | Array | Element |
 |---|---|
 | +0x70 vertices | three u16 over the box at the start of the structure +0xA0 points at (minimum floats +0x00 to +0x08, maximum +0x10 to +0x18): `min + v / 65535 * (max - min)` |
 | +0x80 indices | u16, a vertex number |
-| +0x88 adjacency, one an index | u32 +0x00 a navmesh's number, u16 +0x04 a polygon, u16 +0x06 0xFFFF in those looked at, u32 +0x08 flags (0x10 in most); not decoded further |
-| +0x98 polygons, 44 bytes | u32 +0x00 the navmesh's number; u32 +0x04 the first index times 16 plus the count of vertices (2 to 10 seen); u32 +0x08 flags; six i16 +0x0C the polygon's box in whole metres (minimum x, maximum x, minimum y, maximum y, minimum z, maximum z); the rest not decoded |
+| +0x88 adjacency, 12 bytes, one an index | the edge from this corner to the next: u32 +0x00 the navmesh's number, 0xFFFFFFFF when nothing is on the other side; u16 +0x04 the polygon there; u8 +0x06 how far the corner is from the nearest edge with nothing on the other side and u8 +0x07 from the nearest movable object, both in 1/32 m, 255 for 8 m or more (0x1400C08F0); u32 +0x08 flags, not known |
+| +0x98 polygons, 44 bytes | u32 +0x00 the navmesh's number; u32 +0x04 the first index times 16 plus the count of corners; six i16 +0x0C the polygon's box in whole metres (minimum x, maximum x, minimum y, maximum y, minimum z, maximum z); flags in the u32 at +0x08, +0x18, +0x20, +0x24 and +0x28 (below) |
+| +0xA8 links, 32 bytes | a way to go that is not a step: three u16 +0x00 the start and +0x06 the end; u16 +0x0C the polygon it leaves and +0x0E the one it reaches; u32 +0x10 and +0x14 the numbers of their navmeshes; u32 +0x18 bits 3 to 8 how far to climb in 1/16 m, bits 9 to 14 how far to come down in 1/4 m, bits 20 to 23 the kind; u8 +0x1C the heading, `* 360 / 256` degrees, 0 north and 90 west |
+| +0xB8 movable objects, 96 bytes | u64 +0x00 an id; three floats +0x08 its position; u8 +0x14 8 for its true outline, else the outline is larger, to leave room for a ped; u8 +0x15 corners, 4 or 8; i16 pairs from +0x16 the outline from the position, i16 +0x56 how far it goes up and +0x58 down, all in 1/256 m |
 
 `navmesh[X][Y]` has the box x `X * 128 - 32768`, y `Y * 128 - 32768`, 128 m each way, and u32 +0xC8 is
-`Y * 512 + X`. The floats +0x60 are 128 and 128.
+`Y * 512 + X`. A vehicle's navmesh (162 files) has its box in the vehicle's own space and the number 0.
 
-Checked against the data: all 2,448 navmeshes of `navmeshes4.rpf` (the ignored test
-`navmesh::tests::every_navmesh_of_an_archive_reads`): the box and +0xC8 agree with the name in 2,448 of
-2,448. The polygons' first indices follow each other and end at the index count in 2,448 of 2,448. All
-79,467,603 vertices of their 20,059,671 polygons lie within 1 m of their polygon's own box.
+The flags of a polygon that are known:
+
+| Word | Bit | Meaning | From |
+|---|---|---|---|
+| +0x08 | 0 | smaller than 2 m² | data |
+| +0x08 | 3 | shelter: something overhead keeps the rain off | the condition `CAIConditionIsPedInShelter` tests it |
+| +0x08 | 7 | water | data |
+| +0x18 | 9 | interior | data: other floors above it, few ways out |
+| +0x18 | 10 | isolated: no way out of the patch | data |
+| +0x18 | 11 | a strip on the edge of the cell | data |
+| +0x18 | 13 | road | data |
+| +0x18 | 17 to 19 | the depth of the water as a number, 0 for dry, 1 to 4; 4 is deeper than about 1.35 m | data |
+| +0x18 | 25 | foliage | `CAIConditionIsPedInFoliage` |
+| +0x18 | 27 | pavement | `CAIConditionPedIsOnPavement` |
+| +0x24 | 17 | escalator | `CAIConditionIsOnEscalator` |
+| +0x28 | 0 | a movable object stands on it | data |
+| +0x28 | 17 | main road | data |
+| +0x28 | 18 | highway | data |
+
+- No polygon names one of another cell. At the edge of a cell stands a strip instead, a polygon of 2 corners or more seen as a line
+  from above. The game joins the strips of two cells when both are there.
+- The kinds of links are 1 a ladder up, 2 a ladder down, 3 over something, 4 up, 5 down and 6 a jump. The numbers are in the
+  game's code, the names are from the heights and places. The way back is a link of its own. A door is ordinary ground.
+- The links that start in the cell come first, then those that end in it, so a link inside the cell is there twice. An end in
+  another cell is packed over that cell's box, whose heights are not in this file. A link with the end number 0xFFFFFFFF
+  leaves a vehicle: it ends on whatever is there.
+- There is no flag for steep ground. Its corners say how steep it is.
+- `minigame_bang4yourbuck_03_navmesh[185][237]` has 71,803 polygons, more than a u16 can number, so what its edges name
+  can be wrong.
+
+All 27,644 navmeshes read (`every_navmesh`). The box of the 24,480 files named after a cell is that cell's. Every polygon lies inside
+its own box, to the metre the box is cut to, and has only corners the file holds. Of the edges between
+two polygons of one file, 458,690,848 are named back by the neighbour and 38,021 are not. Of the 12,841,852 links with a height
+at both ends, 12,745,417 have the heights of the polygons they join. 137,052 links end outside their cell, 6,170 of them by 1.5 m or more. The
+farthest is 9.4 m out, a sloping ladder of 27 m.
 
 #### Lights (type 73)
 
@@ -3530,3 +4487,9 @@ the box agrees with the name in all, and every row covers the 64 cells. In 62 of
 highest is below the lowest. Over s02_w01 the lowest heights agree with the top of the terrain's collision
 within 3 m in 88% of 3,654 cells. The highest are about 10 m above it (median), up to 240 m, so they count
 the buildings as well.
+
+Three more height maps are plain files. `common.rpf/data/levels/americas/fallback_heightmap.dat` is `PAMH` too: the whole world in 144 x 164
+cells of 128 m. `pause_map_heightmap.dat` and `pause_map_heightmap_everything.dat` are `MHIU`, 2,048 x 2,048 cells of 9.77 m
+with one height a cell. Their header is u16 +0x04 1, u16 +0x06 and +0x08 the grid's width and height, the box from
++0x0C, u32 +0x24 the bytes after the header and u32 +0x28, not known. A row's start there is an i32 and counts from cell 0, so its
+first cell is at start and first cell added up.

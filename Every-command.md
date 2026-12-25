@@ -36,7 +36,7 @@ vicerpf ls [OPTIONS] <PATH>
 
 ## `vicerpf convert`
 
-Convert entries to formats other tools read: PSIN and RBF0 files (menu and HUD layouts) and other PSO resources to XML, text tables to JSON, textures to PNG/DDS (also loose .ttpf stores), AWC audio to Ogg Opus (PCM sounds to WAV), models to glTF.
+Convert entries to formats other tools read: PSIN and RBF0 files (menu and HUD layouts) and other PSO resources to XML, text tables to JSON, textures to PNG/DDS (also loose .ttpf stores), AWC audio to Ogg Opus (PCM sounds and impulse responses to WAV, XMA2 sounds to XMA), models to glTF, menus to SWF.
 
 Since 0.2.0. How to use it: [Convert files](Convert-files#convert-files).
 
@@ -53,7 +53,8 @@ vicerpf convert [OPTIONS] <PATH>
 | `--wav` | Write each Opus sound as a 16-bit WAV at 48 kHz instead of Ogg Opus (PCM sounds are WAV anyway). `mod pack` takes a WAV, Ogg Vorbis, FLAC or MP3 back and encodes it as the sound is held. Since 0.5.0. |
 | `--join <PATTERN>` | Write the models of the archive whose name matches (`*` and ?) into one glTF, named after the pattern, on the bones of --skeleton: a ped's parts (`"cs_name_*+hi.zdd"`) as one model with one armature. Give it several times to pick the parts (head, shirt, trousers, ...); `"<archive>/<pattern>"` takes parts of another archive (the arms of `metapeds_hand.rpf`); a pattern that matches no model is an error. A part whose shaders name no base colour gets a stand-in: the one a kit lists for it (a skin tone), else its texture set's albedo (`<set>_c0_000_ab`), not the colours the game composes. Since 0.3.0. |
 | `--skeleton <ENTRY>` | With --join: the entry that holds the skeleton, by its full path. A ped's is a fragment (.zft) of `metaped_fragments.rpf`; a part's bones meet its bones by the hash of their name. Since 0.3.0. |
-| `--clip <ENTRY>` | An animation clip (a .zcd entry, by its full path) to add to each model written, as a glTF animation: the bone rotations and translations of the bones the model has (a ped's walk on its skeleton). Since 0.5.0. |
+| `--clip <ENTRY>` | An animation clip (a .zcd or .zad entry, by its full path) to add to each model written, as a glTF animation: the bone rotations and translations of the bones the model has (a ped's walk on its skeleton). Since 0.5.0. |
+| `--face` | Add the expressions of a ped's head to its model as shape keys (glTF morph targets): `expression 0` and on, one for each weight the game gives a face. With --join the head of the whole ped gets them. Since 0.15.0. |
 
 ## `vicerpf script`
 
@@ -910,7 +911,7 @@ Since 0.2.0.
 
 ### `vicerpf mod pack`
 
-Rebuild the archives that a folder of loose files goes into (laid out like the package: common.rpf/data/version.txt, nested archives included) into the mods folder. Files as `convert` writes them go back into their entries: `<entry>.xml` (PSIN and RBF0 files, other PSO resources), `<entry>.json` (text tables), `<entry>.ztd/<texture>.png` or .dds, `<store>.ttpf/<texture>.png` or .dds (texture stores), `<entry>.opus` or `<entry>/<NNN_hash>.opus`, or .wav for a PCM sound (AWC sounds), `<entry>.glb` (models: the moved vertices, normals and texture coordinates of a .glb that `convert` wrote).
+Rebuild the archives that a folder of loose files goes into (laid out like the package: common.rpf/data/version.txt, nested archives included) into the mods folder. Files as `convert` writes them go back into their entries: `<entry>.xml` (PSIN and RBF0 files, other PSO resources), `<entry>.json` (text tables, .mrf, .zfd, .zft and .zpt files), `<entry>.ztd/<texture>.png` or .dds, `<store>.ttpf/<texture>.png` or .dds (texture stores), `<entry>.opus` or `<entry>/<NNN_hash>.opus`, or .wav for a PCM sound (AWC sounds), `<entry>.glb` (models: the moved vertices, normals and texture coordinates of a .glb that `convert` wrote).
 
 Since 0.2.0. How to use it: [How a mod is laid out](How-a-mod-is-laid-out#the-commands).
 

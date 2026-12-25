@@ -12,6 +12,7 @@ This has passed for every release since 0.5.0:
 
 | Version | Date | Mod loader |
 |---|---|---|
+| 0.12.0 | Dec 24 | v0.2.6 |
 | 0.11.0 | Dec 23 | v0.2.6 |
 | 0.10.0 | Dec 23 | v0.2.6 |
 | 0.9.9 | Dec 22 | v0.2.5 |
@@ -31,7 +32,7 @@ This has passed for every release since 0.5.0:
 | [Cars from GTA V](Add-a-GTA-5-car-to-GTA-6) | Three add-on cars on the Banshee, driven. Three cars had clear windows, plates on the body and head lamps that light the road. Their tail lamps stayed dark or glowed weakly, and two had a driver's door that didn't open right. | larp | Dec 22 and 23 |
 | [A van and a motorbike from GTA V](Add-a-GTA-5-van-or-motorbike-to-GTA-6) | One of each, driven. An earlier build of the bike stood on its nose the first time it was spawned. One van had no plate and blue streaks in its windows. | larp | Dec 22 and 23 |
 | [Peds from GTA V](Add-a-GTA-5-ped-to-GTA-6) | 30 peds from three mods, spawned in one run and drawn whole. Hair and cap logos were solid. | larp | Dec 23 |
-| [A map from GTA V](Add-a-GTA-5-map-mod-to-GTA-6) | A garage: the player stood on its floor, and it came and went by distance. A house had lamps in its rooms at night. In some runs they were missing until the player had gone 400 m away and come back. | larp | Dec 23 |
+| [A map from GTA V](Add-a-GTA-5-map-mod-to-GTA-6) | A garage: the player stood on its floor, and it came and went by distance. A house with 7 rooms: each had its lamp lit at night, on the first visit and after going 480 m away and back. | larp | Dec 23 and 24 |
 | [Copies of the game's own vehicles](Car-commands#car-copy) | A car, a bike, a truck, a boat and a helicopter, driven. The copy of the Banshee kept its stripes. It took yellow paint, and so did the copied bike. | larp | Dec 23 |
 | [Maps made step by step](Map-and-model-commands) | A house and a footbridge, with their collision | larp | Dec 22 |
 | [A prop from GTA V](Props-from-GTA-V) | A footbridge, a garage door and some girders had the right shape, with the old props' textures | larp | Dec 23 |
@@ -65,5 +66,4 @@ This has passed for every release since 0.5.0:
 - The zion2 as the base for a car from GTA V.
 - `--gta5` for a map from GTA V.
 - The new parts for peds from GTA V, one by one: cut hair, clothes that go together, the mod's own bumps and shine, hands with the skin of the head, the cap's color behind its logo, and fewer triangles further away.
-- The new way the lamps of a map from GTA V load.
 - The handling values that weren't read back. [Handling](GTA-5-handling-on-a-GTA-6-car#limits) lists the ones that were.

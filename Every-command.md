@@ -660,7 +660,8 @@ vicerpf gta5 addon-map [OPTIONS] --game <GAME> --name <NAME> --at <AT> --out <OU
 | `--turn <TURN>` | Degrees to turn it, anticlockwise seen from above [default: 0]. |
 | `--skip <SKIP>` | A folder or file of the mod to leave out, by its name, such as changed copies of GTA V's own maps. Can be given more than once. |
 | `--lamp <LAMP>` | Hang one of the game's ceiling lamps here, x,y,z in GTA VI, for a room that is dark. Can be given more than once. |
-| `--no-lamps` | Hang no lamps. Without this and --lamp, one hangs at each light of the mod that is right under a ceiling of its own model. Since 0.12.0. |
+| `--no-lamps` | Hang no lamps. Without this and --lamp, one hangs at each light of the mod that is right under a ceiling of its own model, and more in rooms that are still dark. Since 0.12.0. |
+| `--whole-ground` | Keep all of the mod's ground. Without this only what is within about 1 m of its models goes in, and yards with this ground on most sides. Since 0.14.0. |
 | `-o, --out <OUT>` | The new folder to write, not in the game folder. |
 
 ### `vicerpf gta5 collision`

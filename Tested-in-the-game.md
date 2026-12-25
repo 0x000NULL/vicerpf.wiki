@@ -51,6 +51,7 @@ This has passed for every release since 0.5.0:
 | [A map object](Map-edits) taken out | Gone, with its far-away versions | larp, VIctory | Dec 18 |
 | [A map object](Map-edits) moved | Drawn 8 m higher | VIctory | Dec 18 |
 | [Loose files](Loose-files) | A bigger sign and a new prop | larp | Dec 18 |
+| [One loose file on Coroq](Launchers#coroq) | The game's water with one height changed | Coroq | Dec 25 |
 | [Text tables](Text-and-languages) added and taken out | The game used the added one. With one of its own taken out, those labels were empty. | VIctory, larp | Dec 17 |
 | [Changes that keep every size](How-the-mod-loader-works) | The game read them with its signature check left on | VIctory, larp | Dec 17 |
 | `or_loader.dll` [next to vicerpf's loader](How-the-mod-loader-works) | Files from both were read | VIctory | Dec 17 |

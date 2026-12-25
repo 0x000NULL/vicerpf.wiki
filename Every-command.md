@@ -571,7 +571,7 @@ vicerpf gta5 body [OPTIONS] --game <GAME> --out <OUT> <YFT>
 |---|---|
 | `<YFT>` | The .yft. |
 | `--hi <HI>` | The car's `_hi.yft`, which has the most detailed level. |
-| `--donor <DONOR>` | banshee, zion2 or boxville (for a van), or double for a motorbike. Without it vicerpf picks the double for a bike and the banshee or zion2 for a car, whichever has the closer wheelbase. |
+| `--donor <DONOR>` | banshee, zion2, feroci (for a car with four doors) or boxville (for a van), or double for a motorbike. Without it vicerpf picks the double for a bike, the feroci for a car with rear doors, and the banshee or zion2 for any other car, whichever has the closer wheelbase. |
 | `--game <GAME>` | The game folder, where the donor's files are read. |
 | `--name <NAME>` | The name of the files, for a car added next to the donor. Without it they replace the donor. |
 | `-o, --out <OUT>` | The folder to write the three files in. |
@@ -735,7 +735,7 @@ vicerpf gta5 textures [OPTIONS] --out <OUT> <YTD>
 
 ### `vicerpf gta5 addon`
 
-Write a mod that adds a GTA V add-on car or motorbike as a new one: its converted body, its own handling and the values of its vehicles.meta, on a copy of one of the game's cars, which lends its seats, wheels, parts and sound.
+Write a mod that adds a GTA V add-on car or motorbike as a new one: its converted body, its own handling and the values of its vehicles.meta, on a copy of one of the game's cars, which lends its seats, wheels, parts and sound. A mod that replaces a car has only the body, so everything else is the game car's.
 
 Since 0.10.0. How to use it: [Car commands](Car-commands#car-commands).
 
@@ -745,9 +745,9 @@ vicerpf gta5 addon [OPTIONS] --to <TO> --game <GAME> --out <OUT> <DIR>
 
 | Argument or option | What it does |
 |---|---|
-| `<DIR>` | The add-on car's folder, with its .meta files anywhere in it. |
+| `<DIR>` | The car's folder, with its .yft and .meta files anywhere in it. |
 | `--to <TO>` | The game's car to build it on, by its model name: one of about the same size and doors, without a folding roof (banshee), and double for a motorbike. |
-| `--body <BODY>` | A folder with three models you converted yourself (`mycar.zft`, `mycar_mid.zft`, `mycar_hi.zft`). Without it the car's own .yft files are converted, and --to is banshee, boxville for a van, or double for a motorbike. |
+| `--body <BODY>` | A folder with three models you converted yourself (`mycar.zft`, `mycar_mid.zft`, `mycar_hi.zft`). Without it the car's own .yft files are converted, and --to is banshee, feroci for a car with four doors, boxville for a van, or double for a motorbike. |
 | `--car <CAR>` | The car in the folder, by its model name, when it has more than one. |
 | `--name <NAME>` | The new car's name: 1 to 15 of a-z, 0-9 and `_` (default: its model name). |
 | `--shown <SHOWN>` | The name players see (default: the new car's name). |

@@ -28,7 +28,7 @@ The examples use larp and a game in `D:\Games\GTA6`. Put your own folders there.
 - **About 6 GB of free space** on the drive with your mods folder.
 - **A free place for the car.** GTA VI has room for 23 more cars.
 
-A mod that only replaces one of GTA V's cars has no `vehicles.meta`. It can't become a new car this way. Look on the mod's page for an add-on version.
+A mod that only replaces one of GTA V's cars has no `vehicles.meta`. It becomes a new car too, since 0.13.0. Only its body comes along. The handling, seats and sound are those of the car you build it on. An add-on version of the same car is better, if the mod's page has one. We tried three in the game: a four-door car, a two-door car and a motorbike. All three drive.
 
 A van or a motorbike has [its own page](Add-a-GTA-5-van-or-motorbike-to-GTA-6).
 
@@ -64,7 +64,7 @@ Your names and numbers are different, and the files can be in other folders.
 | `vehicles.meta` and `.yft` files, and no `dlc.rpf` in front of them | Go to step 3. |
 | The same, and also a `dlc.rpf` | Go to step 3. The `dlc.rpf` is not used. |
 | Those files only with `dlc.rpf/` in front of them | Take them out first, see below. |
-| `.yft` files, but no `vehicles.meta` anywhere | It only replaces a car. Look for an add-on version. |
+| `.yft` files, but no `vehicles.meta` anywhere | It only replaces a car. Go to step 3, and give the car a name of its own there. Since 0.13.0. |
 
 ### The car is in a dlc.rpf
 
@@ -173,7 +173,7 @@ When a step stops with `error:`, look for the text here. Your own names are in i
 | `'vicerpf' is not recognized as an internal or external command` | The black window is in the wrong folder. | Do steps 4 and 5 of [Get ready](#get-ready) again. |
 | `my-car: The system cannot find the file specified. (os error 2)` or `my-car: The system cannot find the path specified. (os error 3)` | There is no folder with that name next to `vicerpf.exe`. | Check the name and where the folder is. |
 | `my-car.zip: The directory name is invalid. (os error 267)` | You gave a file, and it needs a folder. | Unpack the file and give the folder. |
-| `my-car: no vehicles.meta in it. If the car is a dlc.rpf, take its files out with OpenIV first and give that folder` | The car is still in a `dlc.rpf`, or the mod only replaces a car. | Do [step 2](#2-check-what-is-in-it) again. If there is no `vehicles.meta` in the list at all, you need another mod. |
+| `my-car: no vehicles.meta in it. If the car is a dlc.rpf, take its files out with OpenIV first and give that folder` | The car is still in a `dlc.rpf`, or the mod only replaces a car. | Do [step 2](#2-check-what-is-in-it) again. If there is no `vehicles.meta` in the list at all, move the `dlc.rpf` out of the folder. |
 | `my-car: no coolcar.yft in it, the car's model.` | The model is missing. | Copy the `.yft` files to `my-car` too. |
 | `coolcar.yft and ...\coolcar.yft have the same name: move one of them out of the folder` | The mod has the car twice. | Keep one version of the car in `my-car`. |
 | `my-car has 2 cars: name one with --car (coolcar, othercar)` | There is more than one car in the mod. | Add `--car coolcar` to the command, with a name from the list. |
@@ -207,9 +207,11 @@ What will be different from the car in GTA V:
 - Badges, decals, dials, liveries and wraps are missing, and all paint has one color.
 - Tail lamps stay dark or glow weakly at night. Small red lights show instead. Turn signals, brake lights and reverse lights haven't been tested.
 - On two of the cars we tested the driver's door doesn't open right. The door panel stays shut and the inner parts swing out.
-- The rear doors of a four-door car stay shut, because the banshee has none.
+- The rear doors of a four-door car stay shut, because the banshee has none. The feroci has rear doors, so use `--to feroci` for a four-door car. They opened on the one car we tested in the game.
 - The hood, trunk and doors can open around the wrong spot. The command prints how far off they are.
 - Extra parts that GTA V shows only on some cars are all there at once.
+- Some cars and bikes have no plate.
+- Some parts, like the seats, the engine or the holder of the front plate, can take the color of the body, whole or in patches.
 - The car can come out bigger or smaller, so that its wheels fit. One test car came out at 139% of its size. The command prints the number.
 - If the mod has no `handling.meta`, the car drives like the banshee.
 

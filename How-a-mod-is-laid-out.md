@@ -44,6 +44,8 @@ Delete the files you didn't change before you build the mod.
 | A part of a data or text file | `<name>.zmt.patch.json` | [Patches](Patches) |
 | Model, `.zdr`, `.zdd`, `.zft` | `<name>.zdr.glb` | [Models](Models) |
 | Animation clip, `.zcd` | `<name>.zcd.glb` | [Animations](Animations) |
+| Menu, `.gfx` | `<name>.gfx.swf` | [More kinds](Convert-files#more-kinds-since-0150) |
+| `.mrf`, `.zfd`, `.zpt`, and the pieces of a `.zft` | `<name>.zpt.json` | [More kinds](Convert-files#more-kinds-since-0150) |
 | Any file, as it is | the same name | |
 
 A file with a name the archive doesn't have is added as a new file.
